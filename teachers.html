@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="kk">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Мұғалімдерге - QAMQOR AI</title>
+    <link href="style.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=Open+Sans:wght@400;600&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+    <header>
+        <div class="nav-content">
+            <a href="index.html" class="logo">
+                <i class="fas fa-book-open"></i>
+                <span>QAMQOR AI</span>
+            </a>
+
+            <button class="mobile-menu-btn" onclick="toggleMenu()" title="Меню"><i class="fas fa-bars"></i></button>
+            <nav>
+                <ul class="nav-links">
+                    <li><a href="index.html" class="nav-link"><i class="fas fa-home"></i> Басты бет</a></li>
+                    <li><a href="lessons.html" class="nav-link"><i class="fas fa-video"></i> Сабақтар</a></li>
+                    <li><a href="works.html" class="nav-link"><i class="fas fa-book-reader"></i> Шығармалар</a></li>
+                    <li><a href="tasks.html" class="nav-link"><i class="fas fa-gamepad"></i> Ойындар</a></li>
+                    <li><a href="teachers.html" class="nav-link active"><i class="fas fa-chalkboard-teacher"></i>
+                            Мұғалім</a></li>
+                    <li id="auth-nav-item"><a href="login.html" class="nav-link"><i class="fas fa-sign-in-alt"></i>
+                            Кіру</a></li>
+                </ul>
+            </nav>
+
+            <div class="a11y-controls">
+                <button class="a11y-btn" id="decrease-font" aria-label="Қаріпті кішірейту"><i
+                        class="fas fa-minus"></i></button>
+                <button class="a11y-btn" id="increase-font" aria-label="Қаріпті үлкейту"><i
+                        class="fas fa-plus"></i></button>
+                <button class="a11y-btn" id="toggle-contrast" aria-label="Жоғары контраст режимі"><i
+                        class="fas fa-adjust"></i></button>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero-section" style="padding: 4rem 0 2rem; background: none;">
+            <div class="container">
+                <h1 class="section-title">Мұғалімдерге арналған ресурстар</h1>
+                <p style="text-align: center; color: var(--text-muted); max-width: 600px; margin: 0 auto;">Сабақ
+                    жоспарлары, әдістемелік құралдар және қосымша материалдар</p>
+            </div>
+        </section>
+
+        <section class="container" style="margin-bottom: 4rem;">
+            <div class="features-grid"
+                style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem;">
+                <!-- Resource 1 -->
+                <article class="card transition-card" style="text-align: center;">
+                    <div
+                        style="width: 60px; height: 60px; background: #dfe6e9; color: #d63031; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; margin: 0 auto 1.5rem;">
+                        <i class="fas fa-file-pdf"></i>
+                    </div>
+                    <h3>5-сыныпқа арналған ҚМЖ</h3>
+                    <p style="color: var(--text-muted); margin-bottom: 1.5rem;">Жаңартылған білім беру мазмұны бойынша
+                        қысқа мерзімді жоспарлар.</p>
+                    <a href="#" class="btn-secondary" style="padding: 0.5rem 1.5rem; border-radius: 20px;">Жүктеу
+                        (PDF)</a>
+                </article>
+
+                <!-- Resource 2 -->
+                <article class="card transition-card" style="text-align: center;">
+                    <div
+                        style="width: 60px; height: 60px; background: #dfe6e9; color: #0984e3; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; margin: 0 auto 1.5rem;">
+                        <i class="fas fa-file-word"></i>
+                    </div>
+                    <h3>Инклюзивті білім беру</h3>
+                    <p style="color: var(--text-muted); margin-bottom: 1.5rem;">Ерекше қажеттіліктері бар оқушылармен
+                        жұмыс жасау бойынша кеңестер.</p>
+                    <a href="#" class="btn-secondary" style="padding: 0.5rem 1.5rem; border-radius: 20px;">Жүктеу
+                        (DOC)</a>
+                </article>
+
+                <!-- Resource 3 -->
+                <article class="card transition-card" style="text-align: center;">
+                    <div
+                        style="width: 60px; height: 60px; background: #dfe6e9; color: #00b894; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; margin: 0 auto 1.5rem;">
+                        <i class="fas fa-file-powerpoint"></i>
+                    </div>
+                    <h3>Абай өлеңдері (PPT)</h3>
+                    <p style="color: var(--text-muted); margin-bottom: 1.5rem;">Сабақта қолдануға арналған көрнекі
+                        презентация материалдары.</p>
+                    <a href="#" class="btn-secondary" style="padding: 0.5rem 1.5rem; border-radius: 20px;">Жүктеу
+                        (PPT)</a>
+                </article>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container footer-content center" style="text-align: center; color: white;">
+            &copy; 2024 QAMQOR AI.
+        </div>
+    </footer>
+    <script src="script.js"></script>
+    <script src="auth.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const user = Auth.getCurrentUser();
+            const authItem = document.getElementById('auth-nav-item');
+            if (user) {
+                let target = 'profile.html';
+                if (user.role === 'admin') target = 'admin.html';
+                if (user.role === 'parent') target = 'parent.html';
+
+                const label = user.role === 'admin' ? 'Админ' : user.name || 'Профиль';
+                authItem.innerHTML = `<a href="${target}" class="nav-link"><i class="fas fa-user-circle"></i> ${label}</a>`;
+            }
+        });
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,290 @@
+﻿<!DOCTYPE html>
+<html lang="kk">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Интерактивті Ойындар - QAMQOR AI</title>
+    <!-- CSS -->
+    <link href="style.css" rel="stylesheet">
+    <link href="games.css" rel="stylesheet">
+    <link href="assistant.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800;900&family=Open+Sans:wght@400;600&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+    <!-- Confetti Canvas -->
+    <canvas id="confetti-canvas"></canvas>
+
+    <!-- Header -->
+    <header>
+        <div class="nav-content">
+            <a href="index.html" class="logo">
+                <i class="fas fa-book-open"></i>
+                <span>QAMQOR AI</span>
+            </a>
+            <button class="mobile-menu-btn" onclick="toggleMenu()" title="Меню"><i class="fas fa-bars"></i></button>
+            <nav>
+                <ul class="nav-links">
+                    <li><a href="index.html" class="nav-link"><i class="fas fa-home"></i> Басты бет</a></li>
+                    <li><a href="lessons.html" class="nav-link"><i class="fas fa-video"></i> Сабақтар</a></li>
+                    <li><a href="works.html" class="nav-link"><i class="fas fa-book-reader"></i> Шығармалар</a></li>
+                    <li><a href="tasks.html" class="nav-link active"><i class="fas fa-gamepad"></i> Ойындар</a></li>
+                    <li><a href="teachers.html" class="nav-link"><i class="fas fa-chalkboard-teacher"></i> Мұғалім</a>
+                    </li>
+                    <li><a href="profile.html" class="nav-link"><i class="fas fa-user"></i> Профиль</a></li>
+                </ul>
+            </nav>
+            <div class="a11y-controls">
+                <button class="a11y-btn" id="theme-toggle" aria-label="Тақырыпты өзгерту"
+                    title="Түнгі/Күндізгі режим"><i class="fas fa-moon"></i></button>
+                <button class="a11y-btn" id="decrease-font" aria-label="Қаріпті кішірейту"><i
+                        class="fas fa-minus"></i></button>
+                <button class="a11y-btn" id="increase-font" aria-label="Қаріпті үлкейту"><i
+                        class="fas fa-plus"></i></button>
+                <button class="a11y-btn" id="toggle-contrast" aria-label="Жоғары контраст"><i
+                        class="fas fa-adjust"></i></button>
+                <button class="a11y-btn" id="sound-toggle" aria-label="Дыбысты қосу/өшіру"><i
+                        class="fas fa-volume-up"></i></button>
+            </div>
+        </div>
+    </header>
+
+    <main class="container" style="padding-top: 2rem;">
+
+        <div style="text-align: center; margin-bottom: 3rem;">
+            <h1 class="section-title">Қожамен бірге ойнайық!</h1>
+            <p>Әр деңгейден өтіп, біліміңді сынап көр. Сәттілік!</p>
+
+            <!-- Overall Progress -->
+            <div
+                style="max-width: 600px; margin: 1rem auto; background: #eee; border-radius: 1rem; height: 1.5rem; overflow: hidden;">
+                <div id="progress-indicator"
+                    style="width: 0%; height: 100%; background: var(--accent-green); transition: width 0.5s;"></div>
+            </div>
+            <p id="progress-label" style="font-weight: bold; margin-top: 0.5rem;">Орындалды: 0 / 6</p>
+        </div>
+
+        <div class="features-grid" style="display: flex; flex-direction: column; gap: 2rem;">
+
+            <!-- LEVELS -->
+
+            <!-- LEVEL 1: Hero Selection -->
+            <article class="interactive-container game-level" id="level-1">
+                <div class="task-header-row"
+                    style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+                    <span class="task-badge badge-easy"
+                        style="background: #e3f2fd; color: #0277bd; padding: 0.5rem 1rem; border-radius: 2rem; font-weight: bold;">1-деңгей:
+                        Кейіпкер</span>
+                </div>
+
+                <h3>Басты кейіпкер кім?</h3>
+                <p>Бердібек Соқпақбаевтың хикаятындағы басты баланың есімі кім?</p>
+
+                <div class="hero-select-grid">
+                    <div class="hero-option" onclick="checkHero(this, true)" id="hero-kozha">
+                        <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=Kozha&clothing=blazerAndShirt"
+                            alt="Қожа">
+                        <h4>Қожа</h4>
+                    </div>
+                    <div class="hero-option" onclick="checkHero(this, false)" id="hero-zhantas">
+                        <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=Zhantas&clothing=shirt" alt="Жантас">
+                        <h4>Жантас</h4>
+                    </div>
+                    <div class="hero-option" onclick="checkHero(this, false)" id="hero-teacher">
+                        <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=Teacher&clothing=collarAndSweater"
+                            alt="Мұғалім">
+                        <h4>Мұғалім</h4>
+                    </div>
+                </div>
+                <p id="hero-feedback"
+                    style="font-weight: bold; min-height: 1.5rem; margin-top: 1rem; text-align: center;"></p>
+            </article>
+
+            <!-- LEVEL 2: Fill in Blank -->
+            <article class="interactive-container game-level locked" id="level-2">
+                <div class="task-header-row" style="margin-bottom: 1rem;">
+                    <span class="task-badge"
+                        style="background: #fff3e0; color: #e67e22; padding: 0.5rem 1rem; border-radius: 2rem; font-weight: bold;">2-деңгей:
+                        Сөйлемді толықтыр</span>
+                </div>
+
+                <h3>Қожа қандай бала?</h3>
+                <div class="fill-blank-container"
+                    style="font-size: 1.2rem; line-height: 2; background: #fafafa; padding: 1.5rem; border-radius: 1rem;">
+                    <p>
+                        Қожа — өте <span class="blank-slot" onclick="activateSlot(this)" data-answer="ақылды">...</span>
+                        бала.
+                        Ол кейде <span class="blank-slot" onclick="activateSlot(this)" data-answer="тентек">...</span>
+                        болса да,
+                        жүрегі <span class="blank-slot" onclick="activateSlot(this)" data-answer="таза">...</span>.
+                    </p>
+                </div>
+
+                <div class="word-bank"
+                    style="margin-top: 1.5rem; display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
+                    <button class="word-option cta-btn" onclick="fillSlotClick('ақылды')">ақылды</button>
+                    <button class="word-option cta-btn" onclick="fillSlotClick('тентек')">тентек</button>
+                    <button class="word-option cta-btn" onclick="fillSlotClick('таза')">таза</button>
+                    <button class="word-option cta-btn" onclick="fillSlotClick('жалқау')">жалқау</button>
+                    <button class="word-option cta-btn" onclick="fillSlotClick('қатыгез')">қатыгез</button>
+                </div>
+                <p id="fill-feedback" style="font-weight: bold; margin-top: 1rem; text-align: center;"></p>
+            </article>
+
+            <!-- LEVEL 3: Sequence -->
+            <article class="interactive-container game-level locked" id="level-3">
+                <div class="task-header-row" style="margin-bottom: 1rem;">
+                    <span class="task-badge"
+                        style="background: #e8f5e9; color: #2ecc71; padding: 0.5rem 1rem; border-radius: 2rem; font-weight: bold;">3-деңгей:
+                        Оқиға реті</span>
+                </div>
+
+                <h3>Оқиғаларды дұрыс ретпен орналастыр</h3>
+                <div id="sequence-container" class="drop-zone" ondrop="dropSeqNew(event)" ondragover="allowDrop(event)"
+                    style="min-height: 150px; border: 2px dashed #ccc; border-radius: 1rem; padding: 1rem; margin-bottom: 1rem; background: #f9f9f9;">
+                    <p style="text-align: center; color: #aaa;">Карточкаларды осында ретімен қой...</p>
+                </div>
+
+                <div class="sequence-options"
+                    style="display: flex; gap: 1rem; flex-wrap: wrap; justify-content: center;">
+                    <div class="seq-item sort-item" draggable="true" ondragstart="dragSeq(event)" id="seq-mirror"
+                        data-order="2">
+                        2. Айнаға қарап сөйлесу
+                    </div>
+                    <div class="seq-item sort-item" draggable="true" ondragstart="dragSeq(event)" id="seq-toad"
+                        data-order="3">
+                        3. Құрбақаны сөмкеге салу
+                    </div>
+                    <div class="seq-item sort-item" draggable="true" ondragstart="dragSeq(event)" id="seq-grandpa"
+                        data-order="1">
+                        1. Әжесінің әңгімесі
+                    </div>
+                </div>
+                <p id="seq-feedback" style="font-weight: bold; margin-top: 1rem; text-align: center;"></p>
+            </article>
+
+            <!-- LEVEL 4: Logic Quiz -->
+            <article class="interactive-container game-level locked" id="level-4">
+                <div class="task-header-row" style="margin-bottom: 1rem;">
+                    <span class="task-badge"
+                        style="background: #f3e5f5; color: #9b59b6; padding: 0.5rem 1rem; border-radius: 2rem; font-weight: bold;">4-деңгей:
+                        Логика</span>
+                </div>
+
+                <div id="logic-game-container">
+                    <!-- Content injected by games.js -->
+                    <div style="text-align: center; padding: 2rem;">
+                        <i class="fas fa-spinner fa-spin"></i> Жүктелуде...
+                    </div>
+                </div>
+            </article>
+
+            <!-- LEVEL 5: Memory Game -->
+            <article class="interactive-container game-level locked" id="level-5">
+                <div class="task-header-row" style="margin-bottom: 1rem;">
+                    <span class="task-badge"
+                        style="background: #e0f7fa; color: #00bcd4; padding: 0.5rem 1rem; border-radius: 2rem; font-weight: bold;">5-деңгей:
+                        Есте сақта</span>
+                </div>
+                <h3>Жұп суреттерді тап</h3>
+                <div id="memory-grid">
+                    <!-- Cards injected by JS -->
+                </div>
+                <p id="memory-feedback" style="font-weight: bold; margin-top: 1rem; text-align: center;"></p>
+            </article>
+
+            <!-- LEVEL 6: Sorter -->
+            <article class="interactive-container game-level locked" id="level-6">
+                <div class="task-header-row" style="margin-bottom: 1rem;">
+                    <span class="task-badge"
+                        style="background: #ffebee; color: #e53935; padding: 0.5rem 1rem; border-radius: 2rem; font-weight: bold;">6-деңгей:
+                        Сұрыптау</span>
+                </div>
+                <h3>Жақсы және жаман әдеттер</h3>
+                <p>Карточкаларды тиесілі жәшікке сүйреп апар.</p>
+
+                <div class="sorter-container">
+                    <div class="sorter-bin" data-type="good" ondrop="dropSort(event, 'good')"
+                        ondragover="allowDrop(event)">
+                        <i class="fas fa-thumbs-up"
+                            style="font-size: 2rem; color: var(--accent-green); margin-bottom: 0.5rem;"></i>
+                        <h4>Жақсы әдет</h4>
+                    </div>
+                    <div class="sorter-bin" data-type="bad" ondrop="dropSort(event, 'bad')"
+                        ondragover="allowDrop(event)">
+                        <i class="fas fa-thumbs-down"
+                            style="font-size: 2rem; color: var(--accent-red); margin-bottom: 0.5rem;"></i>
+                        <h4>Жаман әдет</h4>
+                    </div>
+                </div>
+
+                <div id="sort-items"
+                    style="display: flex; gap: 1rem; flex-wrap: wrap; margin-top: 2rem; justify-content: center;">
+                    <div class="sort-item" draggable="true" ondragstart="dragSort(event)" id="item-read"
+                        data-type="good">Кітап оқу</div>
+                    <div class="sort-item" draggable="true" ondragstart="dragSort(event)" id="item-fight"
+                        data-type="bad">Төбелесу</div>
+                    <div class="sort-item" draggable="true" ondragstart="dragSort(event)" id="item-help"
+                        data-type="good">Үлкенге көмек</div>
+                    <div class="sort-item" draggable="true" ondragstart="dragSort(event)" id="item-late"
+                        data-type="bad">Сабақтан қалу</div>
+                </div>
+                <p id="sort-feedback" style="font-weight: bold; margin-top: 1rem; text-align: center;"></p>
+            </article>
+
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container copyright">
+            &copy; 2024 QAMQOR AI. Барлық құқықтар қорғалған.
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="script.js"></script>
+    <script src="achievements.js"></script>
+    <script src="theme.js"></script>
+
+    <script src="tutor.js"></script>
+    <script src="auth.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Access Control
+            const user = Auth.getCurrentUser();
+            if (!user || (user.role !== 'student' && user.role !== 'admin')) {
+                const overlay = document.createElement('div');
+                overlay.style.cssText = `
+                     position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+                     background: rgba(0,0,0,0.8); z-index: 9999;
+                     display: flex; align-items: center; justify-content: center;
+                     backdrop-filter: blur(5px);
+                 `;
+                overlay.innerHTML = `
+                     <div style="background: white; padding: 2rem; border-radius: 1rem; text-align: center; max-width: 400px;">
+                         <i class="fas fa-lock" style="font-size: 3rem; color: #e74c3c; margin-bottom: 1rem;"></i>
+                         <h2>Ойынға кіру жабық!</h2>
+                         <p style="margin: 1rem 0; color: #666;">Ойындарды ойнау үшін оқушы ретінде кіру қажет. Қонақтарға тек теория қолжетімді.</p>
+                         <div style="display: flex; gap: 1rem; justify-content: center;">
+                             <a href="login.html" class="cta-btn" style="text-decoration: none;">Кіру</a>
+                             <a href="index.html" class="cta-btn" style="text-decoration: none; background: #95a5a6;">Басты бет</a>
+                         </div>
+                     </div>
+                 `;
+                document.body.appendChild(overlay);
+                document.body.style.overflow = 'hidden';
+            } else {
+                // Log activity
+                Auth.logActivity('page_view', 'Ойындар бетін ашты');
+            }
+        });
+    </script>
+    <script src="games.js"></script>
+</body>
+
+</html>

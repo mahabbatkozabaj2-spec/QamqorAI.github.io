@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="kk">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Кері байланыс - QAMQOR AI</title>
+    <link href="style.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=Open+Sans:wght@400;600&display=swap"
+        rel="stylesheet">
+    <style>
+        .contact-form {
+            background: white;
+            padding: 3rem;
+            border-radius: var(--radius-xl);
+            box-shadow: var(--shadow-soft);
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .form-group {
+            margin-bottom: 2rem;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 0.8rem;
+            font-weight: 600;
+            font-size: 1.1rem;
+            color: var(--text-color);
+        }
+
+        input,
+        textarea {
+            width: 100%;
+            padding: 1rem;
+            font-size: 1.1rem;
+            border: 2px solid #ddd;
+            border-radius: var(--radius-lg);
+            font-family: var(--font-main);
+            transition: border-color 0.3s;
+        }
+
+        input:focus,
+        textarea:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(108, 92, 231, 0.1);
+        }
+
+        textarea {
+            height: 150px;
+            resize: vertical;
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <div class="nav-content">
+            <a href="index.html" class="logo">
+                <i class="fas fa-book-open"></i>
+                <span>QAMQOR AI</span>
+            </a>
+
+            <nav>
+                <ul class="nav-links">
+                    <li><a href="index.html" class="nav-link"><i class="fas fa-home"></i> Басты бет</a></li>
+                    <li><a href="lessons.html" class="nav-link"><i class="fas fa-video"></i> Сабақтар</a></li>
+                    <li><a href="works.html" class="nav-link"><i class="fas fa-book-reader"></i> Шығармалар</a></li>
+                    <li><a href="tasks.html" class="nav-link"><i class="fas fa-gamepad"></i> Ойындар</a></li>
+                    <li><a href="teachers.html" class="nav-link"><i class="fas fa-chalkboard-teacher"></i> Мұғалім</a>
+                    </li>
+                    <li><a href="feedback.html" class="nav-link active"><i class="fas fa-envelope"></i> Кері
+                            байланыс</a></li>
+                </ul>
+            </nav>
+
+            <div class="a11y-controls">
+                <button class="a11y-btn" id="decrease-font" aria-label="Қаріпті кішірейту"><i
+                        class="fas fa-minus"></i></button>
+                <button class="a11y-btn" id="increase-font" aria-label="Қаріпті үлкейту"><i
+                        class="fas fa-plus"></i></button>
+                <button class="a11y-btn" id="toggle-contrast" aria-label="Жоғары контраст режимі"><i
+                        class="fas fa-adjust"></i></button>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero" style="background: linear-gradient(135deg, #a8e6cf 0%, #dcedc1 100%);">
+            <div class="container">
+                <h1 style="color: #2d3436;">Бізге жазыңыз</h1>
+                <p style="color: #2d3436;">Сұрақтарыңыз немесе ұсыныстарыңыз болса, хабарласыңыз.</p>
+            </div>
+        </section>
+
+        <section class="container" style="margin-bottom: 4rem;">
+            <div class="contact-form">
+                <form action="#" method="POST"
+                    onsubmit="event.preventDefault(); alert('Хабарламаңыз жіберілді! Рахмет!');">
+                    <div class="form-group">
+                        <label for="name">Аты-жөніңіз:</label>
+                        <input type="text" id="name" name="name" required placeholder="Мысалы: Айгүл"
+                            aria-required="true">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">Электронды пошта (міндетті емес):</label>
+                        <input type="email" id="email" name="email" placeholder="email@example.com">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="message">Хабарлама:</label>
+                        <textarea id="message" name="message" required placeholder="Сұрағыңызды осында жазыңыз..."
+                            aria-required="true"></textarea>
+                    </div>
+
+                    <button type="submit" class="cta-btn"
+                        style="border:none; cursor:pointer; width: 100%;">Жіберу</button>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container copyright">
+            &copy; 2024 QAMQOR AI.
+        </div>
+    </footer>
+    <script src="script.js"></script>
+</body>
+
+</html>
+<script src="tutor.js"></script>
+<link href="tutor.css" rel="stylesheet">

@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="kk">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Сабақтар - QAMQOR AI</title>
+    <!-- Fonts -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=Open+Sans:wght@400;600&display=swap"
+        rel="stylesheet">
+    <link href="style.css" rel="stylesheet">
+    <link href="assistant.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Dyslexic -->
+    <link href="https://cdn.jsdelivr.net/npm/opendyslexic@2.1.0-beta1/font/opendyslexic.css" rel="stylesheet">
+</head>
+
+<body>
+    <!-- Header (Same as Index) -->
+    <header>
+        <div class="nav-content">
+            <a href="index.html" class="logo">
+                <i class="fas fa-book-open"></i>
+                <span>QAMQOR AI</span>
+            </a>
+
+            <button class="mobile-menu-btn" onclick="toggleMenu()" title="Меню"><i class="fas fa-bars"></i></button>
+            <nav>
+                <ul class="nav-links">
+                    <li><a href="index.html" class="nav-link"><i class="fas fa-home"></i> Басты бет</a></li>
+                    <li><a href="lessons.html" class="nav-link active"><i class="fas fa-video"></i> Сабақтар</a></li>
+                    <li><a href="works.html" class="nav-link"><i class="fas fa-book-reader"></i> Шығармалар</a></li>
+                    <li><a href="tasks.html" class="nav-link"><i class="fas fa-gamepad"></i> Ойындар</a></li>
+                    <li><a href="teachers.html" class="nav-link"><i class="fas fa-chalkboard-teacher"></i> Мұғалім</a>
+                    </li>
+                </ul>
+            </nav>
+
+            <div class="a11y-controls">
+                <button class="a11y-btn" id="decrease-font" aria-label="Қаріпті кішірейту"><i
+                        class="fas fa-minus"></i></button>
+                <button class="a11y-btn" id="increase-font" aria-label="Қаріпті үлкейту"><i
+                        class="fas fa-plus"></i></button>
+                <button class="a11y-btn" id="toggle-contrast" aria-label="Жоғары контраст режимі"><i
+                        class="fas fa-adjust"></i></button>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero-section" style="padding: 4rem 0 2rem; background: none;">
+            <div class="container">
+                <h1 class="section-title" style="margin-bottom: 1rem;">Видео-сабақтар</h1>
+                <p style="text-align: center; color: var(--text-muted);">Қазақ тілі мен әдебиеті пәні бойынша ең қызықты
+                    сабақтар жинағы</p>
+            </div>
+        </section>
+
+        <section class="container" style="margin-bottom: 4rem;">
+            <!-- New Section: Theory & Movie -->
+            <div class="theory-block">
+
+                <!-- Section Header -->
+                <div style="padding: 3rem 2rem 0; text-align: center;">
+                    <span
+                        style="background: #e17055; color: white; padding: 0.5rem 1.5rem; border-radius: 50px; font-weight: bold; font-size: 0.9rem; text-transform: uppercase; letter-spacing: 1px;">
+                        <i class="fas fa-book"></i> Теория және Кино
+                    </span>
+                    <h2 style="font-size: 2.5rem; margin-top: 1rem; color: #2d3436;">Танымдық материалдар</h2>
+                    <p style="color: #636e72; max-width: 600px; margin: 0.5rem auto 3rem;">
+                        Тек сабақ қана емес, қызықты фильмдер мен теориялық білімдерді осы жерден таба аласың.
+                    </p>
+                </div>
+
+                <!-- Featured Movie Block -->
+                <div class="movie-card">
+                    <!-- Content -->
+                    <div style="flex: 1; padding: 3rem; min-width: 300px;">
+                        <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 1rem;">
+                            <span style="color: #e17055; font-size: 1.5rem;"><i class="fas fa-video"></i></span>
+                            <h3 style="font-size: 2rem; margin: 0; color: #2d3436;">Менің атым Қожа</h3>
+                        </div>
+                        <p style="color: #636e72; line-height: 1.8; font-size: 1.1rem; margin-bottom: 2rem;">
+                            Бердібек Соқпақбаевтың әйгілі повесі желісімен түсірілген фильм.
+                            Қожа – ақылды, бірақ тентек бала. Оның басынан кешкен қызықты
+                            оқиғалары мен мектептегі күндері ешкімді бей-жай қалдырмайды.
+                        </p>
+
+                        <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
+                            <a href="https://youtu.be/cCy4xc_8THo?si=jP03qiT3JaeEfFQO" target="_blank" class="cta-btn"
+                                style="background: #ff0000; color: white; box-shadow: 0 5px 15px rgba(255, 0, 0, 0.3);">
+                                <i class="fab fa-youtube" style="font-size: 1.2rem;"></i> Фильмді көру
+                            </a>
+                        </div>
+                    </div>
+                    <!-- Visual/Image Area -->
+                    <div
+                        style="flex: 0 0 40%; min-width: 300px; background: url('kozha_new.jpg') center/cover no-repeat; min-height: 300px; position: relative;">
+                        <div
+                            style="position: absolute; inset: 0; background: linear-gradient(to right, rgba(255,255,255,1) 0%, rgba(255,255,255,0) 20%);">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Theory Cards Grid -->
+                <div class="theory-grid">
+                    <!-- Card 1: Literature -->
+                    <div class="theory-card" onclick="openModal('literature')">
+                        <div
+                            style="width: 50px; height: 50px; background: #e0f7fa; color: #00bcd4; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; margin-bottom: 1.5rem;">
+                            <i class="fas fa-feather-alt"></i>
+                        </div>
+                        <h4 style="font-size: 1.25rem; margin-bottom: 0.5rem; color: #2d3436;">Әдебиет теориясы</h4>
+                        <p style="color: #b2bec3; line-height: 1.6; margin-bottom: 1.5rem;">
+                            Көркем шығарманың түрлері, жанрлары және көркемдік ерекшеліктері.
+                        </p>
+                        <button class="cta-btn"
+                            style="background: none; color: #00bcd4; padding: 0; font-weight: bold; border: none; font-size: 1rem; cursor: pointer; box-shadow: none;">
+                            Оқу <i class="fas fa-arrow-right"></i>
+                        </button>
+                    </div>
+
+                    <!-- Card 2: Language -->
+                    <div class="theory-card" onclick="openModal('language')">
+                        <div
+                            style="width: 50px; height: 50px; background: #fff3e0; color: #ff9800; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; margin-bottom: 1.5rem;">
+                            <i class="fas fa-spell-check"></i>
+                        </div>
+                        <h4 style="font-size: 1.25rem; margin-bottom: 0.5rem; color: #2d3436;">Тіл мәдениеті</h4>
+                        <p style="color: #b2bec3; line-height: 1.6; margin-bottom: 1.5rem;">
+                            Сөздік қорды байыту, орфография және пунктуация ережелері.
+                        </p>
+                        <button class="cta-btn"
+                            style="background: none; color: #ff9800; padding: 0; font-weight: bold; border: none; font-size: 1rem; cursor: pointer; box-shadow: none;">
+                            Оқу <i class="fas fa-arrow-right"></i>
+                        </button>
+                    </div>
+
+                    <!-- Card 3: Drama -->
+                    <div class="theory-card" onclick="openModal('drama')">
+                        <div
+                            style="width: 50px; height: 50px; background: #f3e5f5; color: #9c27b0; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; margin-bottom: 1.5rem;">
+                            <i class="fas fa-theater-masks"></i>
+                        </div>
+                        <h4 style="font-size: 1.25rem; margin-bottom: 0.5rem; color: #2d3436;">Драматургия</h4>
+                        <p style="color: #b2bec3; line-height: 1.6; margin-bottom: 1.5rem;">
+                            Пьесалар, сахналық қойылымдар және театр өнері туралы.
+                        </p>
+                        <button class="cta-btn"
+                            style="background: none; color: #9c27b0; padding: 0; font-weight: bold; border: none; font-size: 1rem; cursor: pointer; box-shadow: none;">
+                            Оқу <i class="fas fa-arrow-right"></i>
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="features-grid"
+                style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 2rem;">
+                <!-- Lesson 1 -->
+                <article class="theory-card" style="text-align: center;">
+                    <div style="font-size: 3rem; color: #E17055; margin-bottom: 1rem;">
+                        <i class="fas fa-play-circle"></i>
+                    </div>
+                    <h3>Фонетика негіздері</h3>
+                    <p style="margin-bottom: 1rem;">Дауысты және дауыссыз дыбыстар туралы бейнебаян.</p>
+                    <a href="#" class="cta-btn" style="font-size: 1rem; padding: 0.5rem 1.5rem;">Көру</a>
+                </article>
+
+                <!-- Lesson 2 -->
+                <article class="theory-card" style="text-align: center;">
+                    <div style="font-size: 3rem; color: #00B894; margin-bottom: 1rem;">
+                        <i class="fas fa-play-circle"></i>
+                    </div>
+                    <h3>Сөз таптары</h3>
+                    <p style="margin-bottom: 1rem;">Зат есім, сын есім, етістік туралы толық мәлімет.</p>
+                    <a href="#" class="cta-btn" style="font-size: 1rem; padding: 0.5rem 1.5rem;">Көру</a>
+                </article>
+
+                <!-- Lesson 3 -->
+                <article class="theory-card" style="text-align: center;">
+                    <div style="font-size: 3rem; color: #D63031; margin-bottom: 1rem;">
+                        <i class="fas fa-play-circle"></i>
+                    </div>
+                    <h3>Сөйлем мүшелері</h3>
+                    <p style="margin-bottom: 1rem;">Бастауыш пен баяндауышты қалай табуға болады?</p>
+                    <a href="#" class="cta-btn" style="font-size: 1rem; padding: 0.5rem 1.5rem;">Көру</a>
+                </article>
+
+                <!-- Lesson 4 -->
+                <article class="theory-card" style="text-align: center;">
+                    <div style="font-size: 3rem; color: #6c5ce7; margin-bottom: 1rem;">
+                        <i class="fas fa-play-circle"></i>
+                    </div>
+                    <h3>Мақал-мәтелдер</h3>
+                    <p style="margin-bottom: 1rem;">Мақал-мәтелдердің мағынасы мен қолданылуы.</p>
+                    <a href="#" class="cta-btn" style="font-size: 1rem; padding: 0.5rem 1.5rem;">Көру</a>
+                </article>
+            </div>
+        </section>
+
+
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container footer-content center" style="text-align: center; color: white;">
+            &copy; 2024 QAMQOR AI.
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script src="tutor.js"></script>
+    <script src="auth.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            if (typeof Auth !== 'undefined') {
+                const user = Auth.getCurrentUser();
+                if (user) {
+                    Auth.logActivity('lesson_view', 'Сабақтар бетін қарауда');
+                }
+            }
+        });
+    </script>
+
+    <!-- Modal Layout -->
+    <div id="theory-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modal-title" style="margin: 0; color: #2d3436; font-size: 1.8rem;">Тақырып</h2>
+                <span class="close-btn" onclick="closeModal()">&times;</span>
+            </div>
+            <div class="modal-body" id="modal-body">
+                <!-- Content will be injected here -->
+            </div>
+            <div class="modal-footer">
+                <button onclick="closeModal()" class="cta-btn"
+                    style="padding: 0.5rem 1.5rem; background: #e17055;">Жабу</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const theoryContent = {
+            'literature': {
+                title: 'Әдебиет теориясы',
+                content: `
+                    <h3 style="color: #00bcd4; margin-bottom: 15px;">Көркем шығарманың түрлері</h3>
+                    <p>Әдебиетте көркем шығармалар негізінен үш тегіне бөлінеді: <strong>Эпос, Лирика және Драма</strong>.</p>
+                    <ul style="margin-left: 20px; margin-bottom: 20px;">
+                        <li><strong>Эпос</strong> - оқиғаны баяндап айтатын шығармалар (ертегі, аңыз, әңгіме, роман).</li>
+                        <li><strong>Лирика</strong> - адамның көңіл-күйін, сезімін білдіретін өлеңдер.</li>
+                        <li><strong>Драма</strong> - сахнаға арналып жазылған, кейіпкерлердің сөзі арқылы дамитын шығармалар.</li>
+                    </ul>
+                    <h3 style="color: #00bcd4; margin-bottom: 15px;">Көркемдік ерекшеліктері</h3>
+                    <p>Көркем шығармада автор түрлі <em>троптарды</em> (теңеу, метафора, эпитет) қолданады. Бұл шығарманың тілін байытып, оқырманға әсерлі етеді.</p>
+                `
+            },
+            'language': {
+                title: 'Тіл мәдениеті',
+                content: `
+                    <h3 style="color: #ff9800; margin-bottom: 15px;">Сөздік қорды байыту</h3>
+                    <p>Тіл мәдениеті – сөйлеудің дұрыстығы, тазалығы және мәнерлілігі. Сөздік қорды байыту үшін көп кітап оқу, синонимдерді қолдану және жаңа сөздерді үйрену маңызды.</p>
+                    <h3 style="color: #ff9800; margin-bottom: 15px;">Орфография және Пунктуация</h3>
+                    <p><strong>Орфография</strong> – сөздердің дұрыс жазылу ережесі. <br>
+                    <strong>Пунктуация</strong> – тыныс белгілерінің дұрыс қойылуы.</p>
+                    <div style="background: #fff3e0; padding: 15px; border-radius: 10px; margin-top: 20px;">
+                        <strong>Есте сақтаңыз:</strong> Сөйлем соңында нүкте, сұрақ белгісі немесе леп белгісі қойылады.
+                    </div>
+                `
+            },
+            'drama': {
+                title: 'Драматургия',
+                content: `
+                    <h3 style="color: #9c27b0; margin-bottom: 15px;">Театр өнері</h3>
+                    <p>Драматургия – театр сахнасына арналған әдеби шығармалар. Оның негізгі жанрлары:</p>
+                    <ol style="margin-left: 20px; margin-bottom: 20px;">
+                        <li><strong>Трагедия</strong> – қайғылы оқиғамен аяқталатын, кейіпкердің күресін көрсететін жанр.</li>
+                        <li><strong>Комедия</strong> - күлкілі оқиғаларға құрылған, сықақ элементтері бар жанр.</li>
+                        <li><strong>Драма</strong> - өмірдің күрделі мәселелерін суреттейтін шығарма.</li>
+                    </ol>
+                    <p>Қазақ театрының атасы – <strong>Жұмат Шанин</strong>. Алғашқы кәсіби қойылымдар 1926 жылы басталған.</p>
+                `
+            }
+        };
+
+        function openModal(type) {
+            const modal = document.getElementById('theory-modal');
+            const title = document.getElementById('modal-title');
+            const body = document.getElementById('modal-body');
+
+            if (theoryContent[type]) {
+                title.innerText = theoryContent[type].title;
+                body.innerHTML = theoryContent[type].content;
+                modal.style.display = "block";
+                document.body.style.overflow = "hidden"; // Prevent background scrolling
+            }
+        }
+
+        function closeModal() {
+            document.getElementById('theory-modal').style.display = "none";
+            document.body.style.overflow = "auto";
+        }
+
+        // Close outside click
+        window.onclick = function (event) {
+            const modal = document.getElementById('theory-modal');
+            if (event.target == modal) {
+                closeModal();
+            }
+        }
+    </script>
+</body>
+
+</html>

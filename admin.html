@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="kk">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Админ Панелі - QAMQOR AI</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="style.css" rel="stylesheet">
+    <!-- Sidebar and Main styles are now in style.css -->
+</head>
+
+<body>
+
+    <button class="mobile-menu-btn" onclick="toggleMenu()" title="Меню"><i class="fas fa-bars"></i></button>
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <div class="sidebar-logo">
+            <i class="fas fa-user-shield"></i>
+            AdminPanel
+        </div>
+
+        <nav>
+            <div class="nav-item active" data-target="dashboard">
+                <i class="fas fa-home"></i> Басты бет
+            </div>
+            <div class="nav-item" data-target="create-student">
+                <i class="fas fa-user-graduate"></i> Оқушы қосу
+            </div>
+            <div class="nav-item" data-target="create-parent">
+                <i class="fas fa-user-friends"></i> Ата-ана қосу
+            </div>
+            <div class="nav-item" data-target="assignments">
+                <i class="fas fa-tasks"></i> Тапсырмалар
+            </div>
+            <div class="nav-item" data-target="monitoring">
+                <i class="fas fa-chart-line"></i> Мониторинг
+            </div>
+        </nav>
+
+        <div class="sidebar-footer">
+            <div class="nav-item" id="logout-btn">
+                <i class="fas fa-sign-out-alt"></i> Шығу
+            </div>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+        <!-- Dashboard View -->
+        <section id="dashboard" class="view-section active">
+            <div class="header">
+                <div>
+                    <h1 class="section-title">Бақылау тақтасы</h1>
+                    <p style="color: #666;">Қош келдіңіз, Админ!</p>
+                </div>
+            </div>
+
+            <!-- Stats Overview -->
+            <div
+                style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1.5rem; margin-bottom: 2rem;">
+                <div class="card"
+                    style="background: linear-gradient(135deg, #6c5ce7 0%, #a29bfe 100%); color: white; padding: 2rem;">
+                    <div style="font-size: 2.5rem; margin-bottom: 0.5rem;" id="total-students">0</div>
+                    <div>Оқушы саны</div>
+                </div>
+                <div class="card"
+                    style="background: linear-gradient(135deg, #00b894 0%, #55efc4 100%); color: white; padding: 2rem;">
+                    <div style="font-size: 2.5rem; margin-bottom: 0.5rem;" id="active-today">0</div>
+                    <div>Бүгін белсенді</div>
+                </div>
+            </div>
+
+            <div class="card">
+                <h3>👥 Барлық қолданушылар</h3>
+                <div class="table-container" style="overflow-x: auto;">
+                    <table class="users-table">
+                        <thead>
+                            <tr>
+                                <th>Аты-жөні</th>
+                                <th>Логин</th>
+                                <th>Рөлі</th>
+                                <th>Қосымша</th>
+                                <th>Әрекет</th>
+                            </tr>
+                        </thead>
+                        <tbody id="users-list-body">
+                            <!-- Populated by JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- Assignments Section -->
+        <section id="assignments" class="view-section">
+            <div class="header">
+                <h1 class="section-title">Тапсырмалар (Assignments)</h1>
+            </div>
+            <div class="card">
+                <h3>Жаңа тапсырма беру</h3>
+                <form id="assign-task-form" style="margin-top: 1rem;">
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label class="form-label">Оқушыны таңдау</label>
+                            <select id="task-student-select" class="form-control" required>
+                                <option value="">Оқушыны таңдаңыз...</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Тапсырма түрі</label>
+                            <select id="task-type" class="form-control">
+                                <option value="game">Ойынды аяқтау</option>
+                                <option value="lesson">Сабақты қарау</option>
+                                <option value="custom">Арнайы тапсырма</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Сипаттамасы</label>
+                        <input type="text" id="task-desc" class="form-control" placeholder="Мысалы: 3-деңгейді өту"
+                            required>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Тапсырманы жіберу</button>
+                    <p id="task-msg" style="margin-top: 10px; color: green; font-weight: bold;"></p>
+                </form>
+            </div>
+
+            <div class="card">
+                <h3>Берілген тапсырмалар тарихы</h3>
+                <div id="tasks-list">
+                    <!-- Tasks will act here -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Create Student View -->
+        <section id="create-student" class="view-section">
+            <div class="header">
+                <h1 class="section-title">Жаңа Оқушы Қосу</h1>
+            </div>
+
+            <div class="card">
+                <form id="create-student-form">
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label class="form-label">Аты-жөні</label>
+                            <input type="text" name="name" class="form-control" required placeholder="Мысалы: Алихан">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Логин (Username)</label>
+                            <input type="text" name="username" class="form-control" required placeholder="alihan2025">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Құпия сөз</label>
+                            <input type="text" name="password" class="form-control" required value="123456">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Жасы</label>
+                            <input type="number" name="age" class="form-control" required placeholder="12">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Сыныбы</label>
+                            <input type="text" name="class" class="form-control" required placeholder="5 'А'">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Диагноз / Ерекшеліктері</label>
+                            <input type="text" name="diagnosis" class="form-control"
+                                placeholder="Қажет болса жазыңыз...">
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fas fa-plus"></i> Оқушыны сақтау
+                    </button>
+                    <p id="student-msg" style="margin-top: 10px; font-weight: bold;"></p>
+                </form>
+            </div>
+        </section>
+
+        <!-- Create Parent View -->
+        <section id="create-parent" class="view-section">
+            <div class="header">
+                <h1 class="section-title">Ата-ана Қосу</h1>
+            </div>
+
+            <div class="card">
+                <form id="create-parent-form">
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label class="form-label">Аты-жөні</label>
+                            <input type="text" name="name" class="form-control" required
+                                placeholder="Мысалы: Гүлнәр Апай">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Логин</label>
+                            <input type="text" name="username" class="form-control" required
+                                placeholder="gulnar_parent">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Құпия сөз</label>
+                            <input type="text" name="password" class="form-control" required value="parent123">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Оқушыны таңдау (Байланыстыру)</label>
+                            <select name="studentId" id="link-student-select" class="form-control">
+                                <!-- Populated by JS with existing students -->
+                            </select>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fas fa-save"></i> Ата-ананы сақтау
+                    </button>
+                    <p id="parent-msg" style="margin-top: 10px; font-weight: bold;"></p>
+                </form>
+            </div>
+        </section>
+
+        <!-- Monitoring View -->
+        <section id="monitoring" class="view-section">
+            <div class="header">
+                <h1 class="section-title">Оқушылар Мониторингі</h1>
+            </div>
+
+            <div class="card">
+                <div class="form-group">
+                    <label class="form-label">Оқушы бойынша сүзгілеу:</label>
+                    <select id="monitor-filter" class="form-control" style="max-width: 300px;">
+                        <option value="all">Барлық оқушылар</option>
+                    </select>
+                </div>
+
+                <div class="table-container">
+                    <table class="users-table">
+                        <thead>
+                            <tr>
+                                <th>Уақыты</th>
+                                <th>Оқушы</th>
+                                <th>Әрекет</th>
+                                <th>Толығырақ</th>
+                            </tr>
+                        </thead>
+                        <tbody id="activity-log-body">
+                            <!-- Logs here -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <script src="auth.js"></script>
+    <script src="admin.js"></script>
+</body>
+
+</html>

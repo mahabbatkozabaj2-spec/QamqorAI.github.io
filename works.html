@@ -1,0 +1,1260 @@
+<!DOCTYPE html>
+<html lang="kk">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Шығармалар - QAMQOR AI</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=Open+Sans:wght@400;600&display=swap"
+        rel="stylesheet">
+    <link href="style.css" rel="stylesheet">
+    <link href="assistant.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Styles moved to style.css -->
+</head>
+
+<body>
+    <header>
+        <div class="nav-content">
+            <a href="index.html" class="logo">
+                <i class="fas fa-book-open"></i>
+                <span>QAMQOR AI</span>
+            </a>
+
+            <button class="mobile-menu-btn" onclick="toggleMenu()" title="Меню"><i class="fas fa-bars"></i></button>
+            <nav>
+                <ul class="nav-links">
+                    <li><a href="index.html" class="nav-link"><i class="fas fa-home"></i> Басты бет</a></li>
+                    <li><a href="lessons.html" class="nav-link"><i class="fas fa-video"></i> Сабақтар</a></li>
+                    <li><a href="works.html" class="nav-link active"><i class="fas fa-book-reader"></i> Шығармалар</a>
+                    </li>
+                    <li><a href="tasks.html" class="nav-link"><i class="fas fa-gamepad"></i> Ойындар</a></li>
+                    <li><a href="teachers.html" class="nav-link"><i class="fas fa-chalkboard-teacher"></i> Мұғалім</a>
+                    </li>
+                    <li><a href="profile.html" class="nav-link"><i class="fas fa-user"></i> Профиль</a></li>
+                </ul>
+            </nav>
+
+            <div class="a11y-controls">
+                <button class="a11y-btn" id="theme-toggle" aria-label="Тақырыпты өзгерту"
+                    title="Түнгі/Күндізгі режим"><i class="fas fa-moon"></i></button>
+                <button class="a11y-btn" id="decrease-font" aria-label="Қаріпті кішірейту"><i
+                        class="fas fa-minus"></i></button>
+                <button class="a11y-btn" id="increase-font" aria-label="Қаріпті үлкейту"><i
+                        class="fas fa-plus"></i></button>
+                <button class="a11y-btn" id="toggle-contrast" aria-label="Жоғары контраст режимі"><i
+                        class="fas fa-adjust"></i></button>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero"
+            style="padding: 4rem 0; background: linear-gradient(135deg, #FF9FF3 0%, #FECA57 100%); margin-bottom: 2rem;">
+            <div class="container">
+                <h1>Қазақ әдебиетінің інжу-маржандары</h1>
+                <p>Ақындар мен жазушылардың үздік туындылары</p>
+            </div>
+        </section>
+
+        <section class="container" style="margin-bottom: 4rem;">
+            <div class="features-grid">
+                <!-- Work 1: Abai -->
+                <article class="feature-card">
+                    <img src="https://drive.google.com/thumbnail?id=1RH90NriXIYISGME3zgJ7OeB3UQBXDTHK&sz=w600"
+                        onerror="this.src='https://upload.wikimedia.org/wikipedia/commons/e/e5/Abay_Kunanbayuli.jpg'"
+                        alt="Абай Құнанбайұлы" style="object-position: top;">
+                    <h3>Абай Құнанбайұлы</h3>
+                    <p>"Қара сөздер", "Көзімнің қарасы"...</p>
+                    <button class="cta-btn" onclick="openAbaiMiniModal()">Қара сөздер</button>
+                </article>
+
+                <!-- Work 2: Mukagali -->
+                <article class="feature-card">
+                    <img src="https://drive.google.com/thumbnail?id=1OUGtt570IPcikDJfZjNkfFUeRJF2tOKc&sz=w600"
+                        onerror="this.src='https://upload.wikimedia.org/wikipedia/commons/3/36/Mukagali_Makataev.jpg'"
+                        alt="Мұқағали Мақатаев" style="object-position: top;">
+                    <h3>Мұқағали Мақатаев</h3>
+                    <p>"Үш бақытым", "Поэзия"...</p>
+                    <button class="cta-btn" onclick="openMukagaliMiniModal()">Шығармалары</button>
+                </article>
+
+                <!-- Work 3: Magzhan -->
+                <article class="feature-card">
+                    <img src="https://drive.google.com/thumbnail?id=1z_-0cylA4D8GMQF5-PwYguHRXyQ5I5Q9&sz=w600"
+                        onerror="this.src='https://upload.wikimedia.org/wikipedia/commons/3/30/Magzhan_Zhumabayev.jpg'"
+                        alt="Мағжан Жұмабаев" style="object-position: top;">
+                    <h3>Мағжан Жұмабаев</h3>
+                    <p>"Мен жастарға сенемін"...</p>
+                    <a href="https://colmagzhan.kz/content/magghan-ghumabaev/lang-kz" target="_blank" class="cta-btn"
+                        style="background:var(--text-muted)">Сілтеме</a>
+                </article>
+
+                <!-- Work 4: Berdibek Sokpakbayev -->
+                <article class="feature-card">
+                    <img src="https://drive.google.com/thumbnail?id=1xJ1k3Yyo5yPlXmyr_8ny9kt76vtX3KHf&sz=w600"
+                        onerror="this.src='https://adebiportal.kz/upload/iblock/c66/c66ff9231495c277176466378e9b0682.jpg'"
+                        alt="Бердібек Соқпақбаев" style="object-position: top;">
+                    <h3>Бердібек Соқпақбаев</h3>
+                    <p>"Менің атым Қожа"...</p>
+                    <button class="cta-btn" onclick="openReader('kozha_story')">Оқу (Сайтта)</button>
+                </article>
+            </div>
+        </section>
+    </main>
+
+    <!-- Book Reader Modal -->
+    <!-- Book Reader Modal -->
+    <div id="reader-modal" class="modal book-modal-backdrop">
+        <div class="modal-content read-mode book-container">
+            <!-- Header -->
+            <div class="book-header">
+                <div class="book-title-container">
+                    <i class="fas fa-book-open book-icon"></i>
+                    <h2 id="reader-title">Кітап тақырыбы</h2>
+                </div>
+
+                <div class="reader-controls">
+                    <div class="control-group">
+                        <button onclick="changeFontSize(-1)" class="btn-icon circle-btn" title="Кішірейту">
+                            <i class="fas fa-minus"></i>
+                        </button>
+                        <span class="font-size-label"><i class="fas fa-text-height"></i></span>
+                        <button onclick="changeFontSize(1)" class="btn-icon circle-btn" title="Үлкейту">
+                            <i class="fas fa-plus"></i>
+                        </button>
+                    </div>
+
+                    <button onclick="toggleReaderTheme()" class="btn-icon circle-btn theme-btn" title="Түс режимі">
+                        <i class="fas fa-adjust"></i>
+                    </button>
+
+                    <button class="close-modal-btn" onclick="closeReader()">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Content Area (The "Page") -->
+            <div class="book-page-container">
+                <div id="reader-body" class="reader-content page-texture">
+                    <!-- Content injected here -->
+                    <div class="loading-state">
+                        <i class="fas fa-spinner fa-spin"></i>
+                        <p>Жүктелуде...</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Footer -->
+            <div class="book-footer">
+                <div class="page-info">
+                    <i class="far fa-file-alt"></i>
+                    <span id="page-indicator">1-бет</span>
+                </div>
+
+                <div class="nav-controls">
+                    <button class="nav-btn prev-btn" disabled>
+                        <i class="fas fa-arrow-left"></i> Артқа
+                    </button>
+                    <button class="nav-btn next-btn" disabled>
+                        Алға <i class="fas fa-arrow-right"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="container copyright">
+            &copy; 2024 QAMQOR AI. Барлық құқықтар қорғалған.
+        </div>
+    </footer>
+
+    <!-- Premium Abai Modal -->
+    <!-- Premium Abai Modal -->
+    <div id="abai-mini-modal" class="modal custom-modal-backdrop">
+        <div class="modal-content premium-preview-card">
+            <button class="close-modal-absolute" onclick="closeAbaiMiniModal()">
+                <i class="fas fa-times"></i>
+            </button>
+
+            <!-- Hero Section -->
+            <div class="preview-hero">
+                <div class="hero-overlay"></div>
+                <div class="hero-content">
+                    <div class="hero-badges">
+                        <span class="badge-pill"><i class="fas fa-crown"></i> Классика</span>
+                        <span class="badge-pill outline">Халқым</span>
+                    </div>
+                    <h2>Абайдың Қара сөздері</h2>
+                    <p class="hero-subtitle">Даналық пен философияның мәңгілік мұрасы</p>
+                </div>
+            </div>
+
+            <!-- Tabs Navigation -->
+            <div class="preview-tabs">
+                <button class="p-tab active" onclick="switchTab(event, 'tab-about')">Туралы</button>
+                <button class="p-tab" onclick="switchTab(event, 'tab-intro')">Кіріспе</button>
+                <button class="p-tab" onclick="switchTab(event, 'tab-content')">Мазмұны</button>
+            </div>
+
+            <!-- Tab Content Container -->
+            <div class="preview-body-container">
+
+                <!-- Tab: About -->
+                <div id="tab-about" class="tab-content active">
+                    <div class="stats-row">
+                        <div class="stat-item">
+                            <div class="stat-icon"><i class="fas fa-book"></i></div>
+                            <div class="stat-info">
+                                <span class="stat-value">45</span>
+                                <span class="stat-label">Қара сөз</span>
+                            </div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-icon"><i class="fas fa-clock"></i></div>
+                            <div class="stat-info">
+                                <span class="stat-value">~2 сағ</span>
+                                <span class="stat-label">Оқу уақыты</span>
+                            </div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-icon"><i class="fas fa-star" style="color: #fdcb6e;"></i></div>
+                            <div class="stat-info">
+                                <span class="stat-value">5.0</span>
+                                <span class="stat-label">Рейтинг</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="preview-excerpt">
+                        <div class="quote-mark"><i class="fas fa-quote-left"></i></div>
+                        <p>
+                            "Бұл жасқа келгенше жақсы өткiздiк пе, жаман өткiздiк пе, әйтеуiр бiрталай өмiрдi
+                            өткiздiк..."
+                        </p>
+                        <div class="excerpt-footer">
+                            — Бірінші қарасөз
+                        </div>
+                    </div>
+
+                    <div class="preview-description">
+                        <p>Абайдың "Қара сөздері" (Ғақлия) – ұлы ақынның сөз өнеріндегі көркемдік қуатын, философиялық
+                            дүниетанымын танытатын классикалық туынды.</p>
+                    </div>
+
+                    <div class="preview-actions">
+                        <button class="btn-glow-primary" onclick="openReader('abai_words'); closeAbaiMiniModal();">
+                            <i class="fas fa-book-reader"></i> Оқуды бастау
+                        </button>
+                        <button class="btn-glass-secondary" onclick="closeAbaiMiniModal()">
+                            <i class="fas fa-heart"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Tab: Introduction (Enhanced Design) -->
+                <div id="tab-intro" class="tab-content">
+                    <div class="intro-card">
+                        <h3 class="intro-title">Шығарма туралы</h3>
+                        <p class="intro-text">
+                            <strong>Абайдың "Қара сөздері" (Ғақлия)</strong> – ұлы ақынның сөз өнеріндегі көркемдік
+                            қуатын, философиялық дүниетанымын танытатын классикалық стильде жазылған прозалық шығармасы.
+                        </p>
+                        <div class="intro-divider"></div>
+                        <p class="intro-text">
+                            Бұл шығармаларында Абай оқу-білім, адамгершілік, мәдениет, еңбек және ұлттық тәрбие туралы
+                            терең ой-толғаныстарын жазған. Жалпы саны 45 сөзден тұратын бұл мұра – қазақ халқының ғана
+                            емес, адамзаттың рухани қазынасы.
+                        </p>
+                        <div class="intro-highlight">
+                            <i class="fas fa-lightbulb"></i>
+                            <div>
+                                <strong>Мәні мен маңызы</strong>
+                                <p>Бұл еңбек — әрбір адамның рухани азығы және өмірлік жол көрсетушісі.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tab: Content (List of Words) -->
+                <div id="tab-content" class="tab-content">
+                    <div class="chapter-list">
+                        <div class="chapter-item" onclick="openReader('abai_words', 1); closeAbaiMiniModal();">
+                            <span class="chapter-num">01</span>
+                            <div class="chapter-info">
+                                <h4>Бірінші сөз</h4>
+                                <p>Өмірдің мәні туралы толғаныс</p>
+                            </div>
+                            <i class="fas fa-chevron-right"></i>
+                        </div>
+                        <div class="chapter-item" onclick="openReader('abai_words', 2); closeAbaiMiniModal();">
+                            <span class="chapter-num">02</span>
+                            <div class="chapter-info">
+                                <h4>Екінші сөз</h4>
+                                <p>Халықтар достығы</p>
+                            </div>
+                            <i class="fas fa-chevron-right"></i>
+                        </div>
+                        <div class="chapter-item" onclick="openReader('abai_words', 3); closeAbaiMiniModal();">
+                            <span class="chapter-num">03</span>
+                            <div class="chapter-info">
+                                <h4>Үшінші сөз</h4>
+                                <p>Жалқаулық пен надандық</p>
+                            </div>
+                            <i class="fas fa-chevron-right"></i>
+                        </div>
+                        <div class="chapter-item" onclick="openReader('abai_words', 4); closeAbaiMiniModal();">
+                            <span class="chapter-num">05</span>
+                            <div class="chapter-info">
+                                <h4>Бесінші сөз</h4>
+                                <p>Қайғы мен мінез</p>
+                            </div>
+                            <i class="fas fa-chevron-right"></i>
+                        </div>
+                        <div class="chapter-item locked" onclick="openReader('abai_words'); closeAbaiMiniModal();">
+                            <span class="chapter-num"><i class="fas fa-ellipsis-h"></i></span>
+                            <div class="chapter-info">
+                                <h4>Барлық сөздер</h4>
+                                <p>Оқу режимінде ашу</p>
+                            </div>
+                            <i class="fas fa-external-link-alt"></i>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- Mukagali Mini Modal -->
+    <div id="mukagali-mini-modal" class="modal custom-modal-backdrop">
+        <div class="modal-content premium-preview-card">
+            <button class="close-modal-absolute" onclick="closeMukagaliMiniModal()">
+                <i class="fas fa-times"></i>
+            </button>
+
+            <!-- Hero Section -->
+            <div class="preview-hero" style="background: linear-gradient(135deg, #00b894, #55efc4);">
+                <div class="hero-overlay"></div>
+                <div class="hero-content">
+                    <div class="hero-badges">
+                        <span class="badge-pill"><i class="fas fa-feather-alt"></i> Поэзия</span>
+                        <span class="badge-pill outline">Лирика</span>
+                    </div>
+                    <h2>Мұқағали Мақатаев</h2>
+                    <p class="hero-subtitle">Мұзбалақ ақын, ғасыр жыршысы</p>
+                </div>
+            </div>
+
+            <!-- Tabs Navigation -->
+            <div class="preview-tabs">
+                <button class="p-tab active" onclick="switchTab(event, 'm-tab-about')">Туралы</button>
+                <button class="p-tab" onclick="switchTab(event, 'm-tab-intro')">Кіріспе</button>
+                <button class="p-tab" onclick="switchTab(event, 'm-tab-content')">Мазмұны</button>
+            </div>
+
+            <!-- Tab Content Container -->
+            <div class="preview-body-container">
+
+                <!-- Tab: About -->
+                <div id="m-tab-about" class="tab-content active">
+                    <div class="stats-row">
+                        <div class="stat-item">
+                            <div class="stat-icon"><i class="fas fa-scroll"></i></div>
+                            <div class="stat-info">
+                                <span class="stat-value">100+</span>
+                                <span class="stat-label">Өлеңдер</span>
+                            </div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-icon"><i class="fas fa-calendar-alt"></i></div>
+                            <div class="stat-info">
+                                <span class="stat-value">1931-1976</span>
+                                <span class="stat-label">Өмір сүрген</span>
+                            </div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-icon"><i class="fas fa-heart" style="color: #ff7675;"></i></div>
+                            <div class="stat-info">
+                                <span class="stat-value">Халық</span>
+                                <span class="stat-label">Сүйіспеншілігі</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="preview-excerpt">
+                        <div class="quote-mark"><i class="fas fa-quote-left"></i></div>
+                        <p>
+                            "Ең бірінші бақытым - Халқым менің,
+                            Соған берем ойымның алтын кенін..."
+                        </p>
+                        <div class="excerpt-footer">
+                            — Үш бақытым
+                        </div>
+                    </div>
+
+                    <div class="preview-description">
+                        <p>Мұқағали Мақатаев – қазақ поэзиясының ірі өкілі, лирик ақын. Оның шығармалары шынайылығымен,
+                            сыршылдығымен және терең философиясымен ерекшеленеді.</p>
+                    </div>
+
+                    <div class="preview-actions">
+                        <button class="btn-glow-primary"
+                            onclick="openReader('mukagali_poems'); closeMukagaliMiniModal();">
+                            <i class="fas fa-book-open"></i> Оқуды бастау
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Tab: Introduction -->
+                <div id="m-tab-intro" class="tab-content">
+                    <div class="intro-card">
+                        <h3 class="intro-title">Ақын туралы</h3>
+                        <p class="intro-text">
+                            <strong>Мұқағали</strong> – өз заманында лайықты бағасын ала алмаса да, бүгінде "ғасыр
+                            ақыны"
+                            атанған біртуар тұлға. Ол қазақ өлеңін мазмұн мен түр жағынан байытып, жаңа биікке көтерді.
+                        </p>
+                        <div class="intro-divider"></div>
+                        <p class="intro-text">
+                            Оның поэзиясының басты тақырыптары – Отан, туған жер, ана, махаббат және поэзияның өзі. Ақын
+                            шығармаларында адам жанының нәзік иірімдерін дөп басып, жүрекке жол таба білген.
+                        </p>
+                        <div class="intro-highlight">
+                            <i class="fas fa-pen-nib"></i>
+                            <div>
+                                <strong>Поэзия падишасы</strong>
+                                <p>"Поэзия, менімен егіз бе едің?" деп жырлаған ақын бүкіл ғұмырын өлең өлкесіне арнады.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tab: Content -->
+                <div id="m-tab-content" class="tab-content">
+                    <div class="chapter-list">
+                        <div class="chapter-item" onclick="openReader('mukagali_poems', 0); closeMukagaliMiniModal();">
+                            <span class="chapter-num">01</span>
+                            <div class="chapter-info">
+                                <h4>Үш бақытым</h4>
+                                <p>Отан, Тіл, Халқым туралы</p>
+                            </div>
+                            <i class="fas fa-chevron-right"></i>
+                        </div>
+                        <div class="chapter-item" onclick="openReader('mukagali_poems', 1); closeMukagaliMiniModal();">
+                            <span class="chapter-num">02</span>
+                            <div class="chapter-info">
+                                <h4>Поэзия</h4>
+                                <p>Өнерге арналған жыр</p>
+                            </div>
+                            <i class="fas fa-chevron-right"></i>
+                        </div>
+                        <!-- More poems can be added here if available in reader.js -->
+                        <div class="chapter-item locked">
+                            <span class="chapter-num"><i class="fas fa-lock"></i></span>
+                            <div class="chapter-info">
+                                <h4>Аққулар ұйықтағанда</h4>
+                                <p>Поэма (Жақында)</p>
+                            </div>
+                        </div>
+                        <div class="chapter-item locked">
+                            <span class="chapter-num"><i class="fas fa-lock"></i></span>
+                            <div class="chapter-info">
+                                <h4>Райымбек, Райымбек!</h4>
+                                <p>Дастан (Жақында)</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <style>
+            /* Custom Modal Styles */
+            .custom-modal-backdrop {
+                backdrop-filter: blur(8px);
+                background: rgba(0, 0, 0, 0.6);
+                transition: opacity 0.3s ease;
+            }
+
+            .premium-preview-card {
+                background: #fff;
+                border-radius: 24px;
+                overflow: hidden;
+                max-width: 550px;
+                width: 90%;
+                border: none;
+                box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+                position: relative;
+                animation: modalPopIn 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+                padding: 0 !important;
+                height: 650px;
+                /* Fixed height for consistency */
+                display: flex;
+                flex-direction: column;
+            }
+
+            @keyframes modalPopIn {
+                from {
+                    opacity: 0;
+                    transform: scale(0.9) translateY(20px);
+                }
+
+                to {
+                    opacity: 1;
+                    transform: scale(1) translateY(0);
+                }
+            }
+
+            .close-modal-absolute {
+                position: absolute;
+                top: 20px;
+                right: 20px;
+                width: 36px;
+                height: 36px;
+                border-radius: 50%;
+                background: rgba(255, 255, 255, 0.2);
+                backdrop-filter: blur(5px);
+                border: none;
+                color: white;
+                z-index: 10;
+                cursor: pointer;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                transition: all 0.2s;
+            }
+
+            .close-modal-absolute:hover {
+                background: rgba(255, 255, 255, 0.4);
+                transform: rotate(90deg);
+            }
+
+            /* Hero Section */
+            .preview-hero {
+                height: 200px;
+                flex-shrink: 0;
+                background: linear-gradient(135deg, #6c5ce7, #a29bfe);
+                position: relative;
+                padding: 2rem;
+                display: flex;
+                flex-direction: column;
+                justify-content: flex-end;
+                color: white;
+            }
+
+            .preview-hero::before {
+                content: '';
+                position: absolute;
+                top: 0;
+                right: 0;
+                width: 100%;
+                height: 100%;
+                background-image: url('https://upload.wikimedia.org/wikipedia/commons/e/e5/Abay_Kunanbayuli.jpg');
+                background-size: cover;
+                background-position: center 20%;
+                opacity: 0.3;
+                mix-blend-mode: overlay;
+            }
+
+            .preview-hero::after {
+                content: '';
+                position: absolute;
+                bottom: 0;
+                left: 0;
+                width: 100%;
+                height: 100px;
+                background: linear-gradient(to top, rgba(0, 0, 0, 0.7), transparent);
+            }
+
+            .hero-content {
+                position: relative;
+                z-index: 2;
+            }
+
+            .hero-badges {
+                display: flex;
+                gap: 10px;
+                margin-bottom: 0.8rem;
+            }
+
+            .badge-pill {
+                padding: 4px 12px;
+                border-radius: 20px;
+                background: rgba(255, 255, 255, 0.25);
+                backdrop-filter: blur(4px);
+                font-size: 0.75rem;
+                font-weight: 600;
+                letter-spacing: 0.5px;
+                border: 1px solid rgba(255, 255, 255, 0.4);
+            }
+
+            .badge-pill.outline {
+                background: transparent;
+                border: 1px solid rgba(255, 255, 255, 0.6);
+            }
+
+            .preview-hero h2 {
+                font-size: 2rem;
+                font-weight: 800;
+                margin-bottom: 0.2rem;
+                color: white;
+                text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+            }
+
+            .hero-subtitle {
+                font-size: 0.95rem;
+                opacity: 0.9;
+                font-weight: 300;
+            }
+
+            /* Tabs */
+            .preview-tabs {
+                display: flex;
+                background: #f1f2f6;
+                margin: 1rem 1.5rem 0;
+                border-radius: 12px;
+                padding: 4px;
+                flex-shrink: 0;
+            }
+
+            .p-tab {
+                flex: 1;
+                padding: 10px;
+                border: none;
+                background: transparent;
+                border-radius: 8px;
+                font-weight: 600;
+                color: var(--text-muted);
+                cursor: pointer;
+                transition: all 0.3s;
+            }
+
+            .p-tab:hover {
+                color: var(--primary-color);
+                background: rgba(255, 255, 255, 0.5);
+            }
+
+            .p-tab.active {
+                background: white;
+                color: var(--primary-color);
+                box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+            }
+
+            .preview-body-container {
+                padding: 1.5rem;
+                flex: 1;
+                overflow-y: auto;
+            }
+
+            .tab-content {
+                display: none;
+                animation: fadeInTab 0.3s ease;
+            }
+
+            .tab-content.active {
+                display: block;
+            }
+
+            @keyframes fadeInTab {
+                from {
+                    opacity: 0;
+                    transform: translateY(5px);
+                }
+
+                to {
+                    opacity: 1;
+                    transform: translateY(0);
+                }
+            }
+
+            /* Intro Section Styles */
+            .intro-title {
+                font-size: 1.25rem;
+                color: var(--primary-color);
+                margin-bottom: 1rem;
+                font-weight: 700;
+            }
+
+            .intro-text {
+                font-size: 1rem;
+                line-height: 1.6;
+                color: #444;
+                margin-bottom: 1rem;
+            }
+
+            .intro-divider {
+                height: 1px;
+                background: linear-gradient(to right, transparent, #ddd, transparent);
+                margin: 1.5rem 0;
+            }
+
+            .intro-highlight {
+                background: linear-gradient(135deg, rgba(253, 203, 110, 0.1), rgba(255, 234, 167, 0.1));
+                border-left: 4px solid #fdcb6e;
+                padding: 1rem;
+                border-radius: 0 12px 12px 0;
+                display: flex;
+                gap: 15px;
+                align-items: flex-start;
+            }
+
+            .intro-highlight i {
+                color: #fdcb6e;
+                font-size: 1.5rem;
+                margin-top: 2px;
+            }
+
+            .intro-highlight div h4,
+            .intro-highlight div strong {
+                display: block;
+                margin-bottom: 0.3rem;
+                color: #d35400;
+            }
+
+            .intro-highlight p {
+                margin: 0;
+                font-size: 0.9rem;
+                color: #636e72;
+            }
+
+            /* Stats Row */
+            .stats-row {
+                display: flex;
+                justify-content: space-between;
+                margin-bottom: 2rem;
+                background: #f8f9fa;
+                padding: 1rem;
+                border-radius: 16px;
+            }
+
+            .stat-item {
+                display: flex;
+                align-items: center;
+                gap: 10px;
+            }
+
+            .stat-icon {
+                width: 40px;
+                height: 40px;
+                background: white;
+                border-radius: 10px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                color: var(--primary-color);
+                box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+                font-size: 1.1rem;
+            }
+
+            .stat-info {
+                display: flex;
+                flex-direction: column;
+            }
+
+            .stat-value {
+                font-weight: 700;
+                color: var(--text-main);
+                font-size: 1rem;
+            }
+
+            .stat-label {
+                font-size: 0.75rem;
+                color: var(--text-muted);
+            }
+
+            .preview-excerpt {
+                position: relative;
+                padding: 1.5rem;
+                background: linear-gradient(135deg, rgba(108, 92, 231, 0.05), rgba(162, 155, 254, 0.05));
+                border-radius: 16px;
+                border-left: 4px solid var(--primary-color);
+                margin-bottom: 1.5rem;
+            }
+
+            .quote-mark {
+                position: absolute;
+                top: -10px;
+                right: 20px;
+                font-size: 2rem;
+                color: var(--primary-color);
+                opacity: 0.1;
+            }
+
+            .preview-excerpt p {
+                font-style: italic;
+                color: #444;
+                font-size: 1.05rem;
+                line-height: 1.6;
+                margin-bottom: 0.5rem;
+            }
+
+            .excerpt-footer {
+                text-align: right;
+                font-size: 0.85rem;
+                color: var(--text-muted);
+                font-weight: 600;
+            }
+
+            .preview-description {
+                color: var(--text-muted);
+                font-size: 0.95rem;
+                line-height: 1.6;
+                margin-bottom: 2rem;
+            }
+
+            .btn-glow-primary {
+                width: 100%;
+                padding: 1rem;
+                border: none;
+                border-radius: 14px;
+                background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+                color: white;
+                font-weight: 700;
+                font-size: 1rem;
+                cursor: pointer;
+                transition: all 0.3s;
+                box-shadow: 0 8px 15px rgba(108, 92, 231, 0.25);
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                gap: 10px;
+            }
+
+            .btn-glow-primary:hover {
+                transform: translateY(-2px);
+                box-shadow: 0 12px 20px rgba(108, 92, 231, 0.35);
+            }
+
+            /* Chapter List Styles */
+            .chapter-list {
+                display: flex;
+                flex-direction: column;
+                gap: 10px;
+            }
+
+            .chapter-item {
+                display: flex;
+                align-items: center;
+                background: white;
+                padding: 12px 16px;
+                border-radius: 12px;
+                border: 1px solid #f1f2f6;
+                cursor: pointer;
+                transition: all 0.2s;
+            }
+
+            .chapter-item:hover {
+                border-color: var(--primary-light);
+                background: #f8f9fa;
+                transform: translateX(5px);
+            }
+
+            .chapter-num {
+                font-size: 1.2rem;
+                font-weight: 800;
+                color: #dfe6e9;
+                margin-right: 15px;
+                font-family: 'Outfit', sans-serif;
+                width: 30px;
+                display: flex;
+                justify-content: center;
+            }
+
+            .chapter-item:hover .chapter-num {
+                color: var(--primary-light);
+            }
+
+            .chapter-info {
+                flex: 1;
+            }
+
+            .chapter-info h4 {
+                margin: 0;
+                font-size: 1rem;
+                color: var(--text-main);
+                margin-bottom: 2px;
+            }
+
+            .chapter-info p {
+                margin: 0;
+                font-size: 0.8rem;
+                color: var(--text-muted);
+            }
+
+            .chapter-item i.fa-chevron-right,
+            .chapter-item i.fa-lock,
+            .chapter-item i.fa-external-link-alt {
+                color: var(--text-light);
+                font-size: 0.9rem;
+            }
+
+            .chapter-item.locked {
+                opacity: 1;
+                /* Make it look like a normal button */
+                background: #f8f9fa;
+                border-style: dashed;
+            }
+
+            /* Mobile Adapt */
+            @media (max-width: 480px) {
+                .premium-preview-card {
+                    height: 90vh;
+                    /* Taller on mobile */
+                }
+
+                .preview-hero {
+                    height: 180px;
+                }
+
+                .preview-hero h2 {
+                    font-size: 1.5rem;
+                }
+
+                .stats-row {
+                    flex-wrap: wrap;
+                    gap: 1rem;
+                }
+
+                .stat-item {
+                    width: 100%;
+                }
+            }
+
+            /* Book Reader Modal Styles */
+            .book-modal-backdrop {
+                background: rgba(0, 0, 0, 0.85);
+                backdrop-filter: blur(5px);
+            }
+
+            .book-container {
+                width: 100%;
+                max-width: 900px;
+                height: 95vh;
+                background: #fdfaf5;
+                /* Creamy paper color */
+                border-radius: 12px;
+                box-shadow: 0 0 50px rgba(0, 0, 0, 0.5);
+                display: flex;
+                flex-direction: column;
+                overflow: hidden;
+                border: 1px solid #e0d8c8;
+            }
+
+            /* Header */
+            .book-header {
+                background: #f4ecd8;
+                padding: 1rem 2rem;
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                border-bottom: 1px solid #e0d8c8;
+                box-shadow: 0 2px 10px rgba(0, 0, 0, 0.02);
+                flex-shrink: 0;
+            }
+
+            .book-title-container {
+                display: flex;
+                align-items: center;
+                gap: 15px;
+                color: #5d4a3e;
+            }
+
+            .book-icon {
+                font-size: 1.5rem;
+                color: #8c7b6c;
+            }
+
+            .book-header h2 {
+                margin: 0;
+                font-family: 'Georgia', serif;
+                font-size: 1.4rem;
+                font-weight: 700;
+            }
+
+            .reader-controls {
+                display: flex;
+                align-items: center;
+                gap: 20px;
+            }
+
+            .control-group {
+                display: flex;
+                align-items: center;
+                background: rgba(0, 0, 0, 0.05);
+                border-radius: 20px;
+                padding: 4px;
+            }
+
+            .circle-btn {
+                width: 36px;
+                height: 36px;
+                border-radius: 50%;
+                border: none;
+                background: transparent;
+                color: #5d4a3e;
+                cursor: pointer;
+                transition: all 0.2s;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+            }
+
+            .circle-btn:hover {
+                background: rgba(0, 0, 0, 0.1);
+            }
+
+            .font-size-label {
+                padding: 0 8px;
+                color: #8c7b6c;
+                font-size: 0.9rem;
+            }
+
+            .theme-btn {
+                border: 1px solid rgba(93, 74, 62, 0.2);
+            }
+
+            .close-modal-btn {
+                background: transparent;
+                border: none;
+                font-size: 1.5rem;
+                color: #8c7b6c;
+                cursor: pointer;
+                transition: color 0.2s;
+                margin-left: 10px;
+            }
+
+            .close-modal-btn:hover {
+                color: #c0392b;
+            }
+
+            /* Content Page */
+            .book-page-container {
+                flex: 1;
+                overflow-y: auto;
+                position: relative;
+                background: #fdfaf5;
+                display: flex;
+                justify-content: center;
+            }
+
+            .page-texture {
+                width: 100%;
+                max-width: 750px;
+                /* Optimal reading width */
+                padding: 3rem 4rem;
+                font-family: 'Merriweather', 'Georgia', serif;
+                font-size: 19px;
+                line-height: 1.8;
+                color: #2c3e50;
+                box-shadow: 0 0 20px rgba(0, 0, 0, 0.03);
+                background: white;
+                /* Inner page is slightly brighter */
+                min-height: 100%;
+            }
+
+            /* Dark Mode for Reader */
+            .book-container.dark-theme {
+                background: #2d3436;
+                border-color: #444;
+            }
+
+            .book-container.dark-theme .book-header {
+                background: #1e272e;
+                border-bottom-color: #444;
+            }
+
+            .book-container.dark-theme .book-title-container,
+            .book-container.dark-theme .circle-btn,
+            .book-container.dark-theme .font-size-label,
+            .book-container.dark-theme .close-modal-btn {
+                color: #dfe6e9;
+            }
+
+            .book-container.dark-theme .page-texture {
+                background: #1e272e;
+                color: #dfe6e9;
+                box-shadow: none;
+            }
+
+            /* Footer */
+            .book-footer {
+                background: #f4ecd8;
+                padding: 1rem 2rem;
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                border-top: 1px solid #e0d8c8;
+                flex-shrink: 0;
+                color: #8c7b6c;
+            }
+
+            .book-container.dark-theme .book-footer {
+                background: #1e272e;
+                border-top-color: #444;
+                color: #b2bec3;
+            }
+
+            .page-info {
+                display: flex;
+                align-items: center;
+                gap: 8px;
+                font-size: 0.9rem;
+                font-weight: 600;
+            }
+
+            .nav-controls {
+                display: flex;
+                gap: 15px;
+            }
+
+            .nav-btn {
+                background: white;
+                border: 1px solid #dcdde1;
+                padding: 8px 20px;
+                border-radius: 20px;
+                cursor: pointer;
+                font-weight: 600;
+                color: #5d4a3e;
+                transition: all 0.2s;
+                display: flex;
+                align-items: center;
+                gap: 8px;
+            }
+
+            .nav-btn:hover:not(:disabled) {
+                background: #6c5ce7;
+                color: white;
+                border-color: #6c5ce7;
+            }
+
+            .nav-btn:disabled {
+                opacity: 0.5;
+                cursor: not-allowed;
+                background: #f1f2f6;
+            }
+
+            .book-container.dark-theme .nav-btn {
+                background: #2d3436;
+                border-color: #636e72;
+                color: #dfe6e9;
+            }
+
+            .book-container.dark-theme .nav-btn:disabled {
+                background: #2d3436;
+                opacity: 0.3;
+            }
+
+            /* Mobile */
+            @media (max-width: 600px) {
+                .book-header {
+                    padding: 1rem;
+                    flex-direction: column;
+                    gap: 10px;
+                }
+
+                .reader-controls {
+                    width: 100%;
+                    justify-content: space-between;
+                }
+
+                .page-texture {
+                    padding: 1.5rem;
+                    font-size: 16px !important;
+                }
+
+                .book-footer {
+                    padding: 1rem;
+                    flex-direction: column;
+                    gap: 10px;
+                }
+
+                .nav-controls {
+                    width: 100%;
+                    justify-content: space-between;
+                }
+            }
+        </style>
+
+        <script>
+            function openAbaiMiniModal() {
+                const modal = document.getElementById('abai-mini-modal');
+                modal.classList.add('active');
+                document.body.style.overflow = 'hidden'; // Prevent scrolling
+            }
+
+            function closeAbaiMiniModal() {
+                const modal = document.getElementById('abai-mini-modal');
+                modal.classList.remove('active');
+                document.body.style.overflow = '';
+            }
+
+            function openMukagaliMiniModal() {
+                const modal = document.getElementById('mukagali-mini-modal');
+                modal.classList.add('active');
+                document.body.style.overflow = 'hidden';
+            }
+
+            function closeMukagaliMiniModal() {
+                const modal = document.getElementById('mukagali-mini-modal');
+                modal.classList.remove('active');
+                document.body.style.overflow = '';
+            }
+
+            // Tab Switching Logic
+            function switchTab(event, tabId) {
+                const clickedBtn = event.currentTarget;
+                const tabContainer = clickedBtn.closest('.preview-tabs');
+
+                // Remove active class from buttons in this container only
+                tabContainer.querySelectorAll('.p-tab').forEach(btn => btn.classList.remove('active'));
+                // Add active class to clicked button
+                clickedBtn.classList.add('active');
+
+                // Find the parent modal content area
+                const modalContent = clickedBtn.closest('.modal-content');
+
+                // Hide tab contents within this modal only
+                modalContent.querySelectorAll('.tab-content').forEach(content => content.classList.remove('active'));
+                // Show target tab content
+                document.getElementById(tabId).classList.add('active');
+            }
+
+            // Close on outside click
+            window.addEventListener('click', function (event) {
+                const abaiModal = document.getElementById('abai-mini-modal');
+                const mukagaliModal = document.getElementById('mukagali-mini-modal');
+
+                if (event.target == abaiModal) {
+                    closeAbaiMiniModal();
+                }
+                if (event.target == mukagaliModal) {
+                    closeMukagaliMiniModal();
+                }
+            });
+        </script>
+
+        <script src="script.js"></script>
+        <script src="achievements.js"></script>
+        <script src="theme.js"></script>
+        <script src="tutor.js"></script>
+        <script src="auth.js"></script>
+        <script>
+            document.addEventListener('DOMContentLoaded', () => {
+                if (typeof Auth !== 'undefined') {
+                    const user = Auth.getCurrentUser();
+                    if (user) {
+                        Auth.logActivity('library_view', 'Кітапхана бетін қарауда');
+                    }
+                }
+            });
+        </script>
+</body>
+
+</html>
+<script src="reader.js"></script>

@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="kk">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QAMQOR AI - Инклюзивті білім беру платформасы</title>
+    <!-- Fonts -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800;900&family=Open+Sans:wght@400;600&display=swap"
+        rel="stylesheet">
+    <link href="style.css" rel="stylesheet">
+    <link href="assistant.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+
+</head>
+
+<body>
+    <header>
+        <div class="nav-content">
+            <a href="index.html" class="logo">
+                <i class="fas fa-book-open"></i>
+                <span>QAMQOR AI</span>
+            </a>
+
+            <button class="mobile-menu-btn" onclick="toggleMenu()" title="Меню"><i class="fas fa-bars"></i></button>
+            <nav>
+                <ul class="nav-links">
+                    <li><a href="index.html" class="nav-link active"><i class="fas fa-home"></i> Басты бет</a></li>
+                    <li><a href="lessons.html" class="nav-link"><i class="fas fa-video"></i> Сабақтар</a></li>
+                    <li><a href="works.html" class="nav-link"><i class="fas fa-book-reader"></i> Шығармалар</a></li>
+                    <li><a href="tasks.html" class="nav-link"><i class="fas fa-gamepad"></i> Ойындар</a></li>
+                    <li><a href="teachers.html" class="nav-link"><i class="fas fa-chalkboard-teacher"></i> Мұғалім</a>
+                    </li>
+                    <li id="auth-nav-item"><a href="login.html" class="nav-link"><i class="fas fa-sign-in-alt"></i>
+                            Кіру</a></li>
+                </ul>
+            </nav>
+            <script src="auth.js"></script>
+            <script>
+                document.addEventListener('DOMContentLoaded', () => {
+                    const user = Auth.getCurrentUser();
+                    const authItem = document.getElementById('auth-nav-item');
+                    if (user) {
+                        let target = 'profile.html';
+                        if (user.role === 'admin') target = 'admin.html';
+                        if (user.role === 'parent') target = 'parent.html';
+
+                        const label = user.role === 'admin' ? 'Админ' : user.name || 'Профиль';
+                        authItem.innerHTML = `<a href="${target}" class="nav-link"><i class="fas fa-user"></i> ${label}</a>`;
+                    }
+                });
+            </script>
+
+            <div class="a11y-controls">
+                <button class="a11y-btn" id="theme-toggle" aria-label="Тақырыпты өзгерту"
+                    title="Түнгі/Күндізгі режим"><i class="fas fa-moon"></i></button>
+                <button class="a11y-btn" id="decrease-font" aria-label="Қаріпті кішірейту"><i
+                        class="fas fa-minus"></i></button>
+                <button class="a11y-btn" id="increase-font" aria-label="Қаріпті үлкейту"><i
+                        class="fas fa-plus"></i></button>
+                <button class="a11y-btn" id="toggle-contrast" aria-label="Жоғары контраст"><i
+                        class="fas fa-adjust"></i></button>
+            </div>
+        </div>
+    </header>
+
+    <main id="main-content">
+        <!-- New Hero Section -->
+        <section class="mascot-hero"
+            style="background: linear-gradient(120deg, #a1c4fd 0%, #c2e9fb 100%); padding: 6rem 2rem 8rem; border-radius: 0 0 3rem 3rem; position: relative; overflow: visible; margin-bottom: 5rem;">
+
+            <!-- Animated Background Elements -->
+            <div class="floating-shape"
+                style="position: absolute; top: 10%; left: 5%; width: 100px; height: 100px; background: rgba(255,255,255,0.4); border-radius: 50%;">
+            </div>
+            <div class="floating-shape"
+                style="position: absolute; bottom: 20%; right: 40%; width: 60px; height: 60px; background: rgba(255,255,255,0.3); border-radius: 50%;">
+            </div>
+
+            <div class="container"
+                style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 2rem; position: relative; z-index: 2;">
+
+                <!-- Left: Text / Speech Bubble -->
+                <div class="hero-text" style="flex: 1; min-width: 300px;">
+                    <div class="speech-bubble"
+                        style="background: white; padding: 2rem; border-radius: 2rem 2rem 0 2rem; position: relative; box-shadow: 0 15px 40px rgba(0,118,255,0.1); animation: popIn 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);">
+                        <h1 id="user-greeting" style="font-size: 2rem; color: #2d3436; margin-bottom: 0.5rem;">Сәлем,
+                            Дос! 👋</h1>
+
+                        <div style="margin-top: 1rem; padding-top: 1rem; border-top: 2px dashed #eee;">
+                            <span
+                                style="font-size: 0.9rem; font-weight: bold; color: var(--primary-color); text-transform: uppercase; letter-spacing: 1px;">Бүгінгі
+                                тақырып:</span>
+                            <h2 id="lesson-topic" style="font-size: 2.2rem; color: #0984e3; margin: 0.5rem 0;">"Менің
+                                атым Қожа"</h2>
+                            <p id="lesson-desc" style="font-size: 1.1rem; color: #636e72; line-height: 1.6;">
+                                Бүгін біз Бердібек Соқпақбаевтың әйгілі хикаятымен танысамыз. Қожаның қызықты оқиғалары
+                                сені күтуде!
+                            </p>
+                        </div>
+
+                        <!-- Pointer for speech bubble -->
+                        <div
+                            style="position: absolute; bottom: -20px; right: -20px; width: 0; height: 0; border-left: 20px solid transparent; border-right: 20px solid transparent; border-top: 40px solid white; transform: rotate(-45deg);">
+                        </div>
+
+                        <div style="margin-top: 1.5rem;">
+                            <a href="lessons.html" class="cta-btn"
+                                style="background: var(--primary-color); color: white; padding: 0.8rem 2rem; border-radius: 2rem; text-decoration: none; font-weight: bold; box-shadow: 0 4px 15px rgba(108, 92, 231, 0.3); display: inline-block;">
+                                <i class="fas fa-play"></i> Бастау
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right: Kozha Character -->
+                <div class="hero-image" style="flex: 0 0 350px; text-align: center; position: relative;">
+                    <!-- Glow behind -->
+                    <div
+                        style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 300px; height: 300px; background: radial-gradient(circle, rgba(255,255,255,0.8) 0%, rgba(255,255,255,0) 70%); border-radius: 50%; z-index: -1;">
+                    </div>
+
+                    <img src="kozha_new.jpg" alt="Қожа"
+                        onerror="this.src='https://api.dicebear.com/7.x/avataaars/svg?seed=Kozha&clothing=blazerAndShirt&eyes=happy&mouth=smile'"
+                        class="hero-mascot-img"
+                        style="width: 100%; max-width: 320px; filter: drop-shadow(0 20px 30px rgba(0,0,0,0.15)); transform: rotate(5deg); transition: transform 0.3s;">
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Useful Function 1: Quick Search -->
+        <div class="container">
+            <div class="search-container">
+                <div style="position: relative;">
+                    <input type="text" class="search-box" placeholder="Hе іздейміз? Мысалы: Қожа, Абай..."
+                        onkeyup="handleSearch(this.value)" id="searchInput">
+                    <button class="search-btn" onclick="handleSearch(document.getElementById('searchInput').value)"><i
+                            class="fas fa-search"></i></button>
+                    <!-- Search Results Dropdown -->
+                    <div id="search-results"
+                        style="position: absolute; top: 100%; left: 0; width: 100%; background: white; border-radius: 1rem; box-shadow: 0 10px 30px rgba(0,0,0,0.1); margin-top: 0.5rem; display: none; z-index: 100; overflow: hidden;">
+                        <!-- Results injected here -->
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- NEW: Mood Tracker Section -->
+        <section class="container" style="margin-bottom: 3rem;">
+            <div
+                style="background: white; padding: 2rem; border-radius: 1.5rem; box-shadow: 0 5px 15px rgba(0,0,0,0.05); text-align: center;">
+                <h3 style="margin-bottom: 1.5rem; color: #333;"><i class="fas fa-heart" style="color: #ff7675;"></i>
+                    Бүгінгі көңіл-күйіңіз қандай?</h3>
+                <div class="mood-grid" style="display: flex; justify-content: center; gap: 1.5rem; flex-wrap: wrap;">
+                    <button onclick="setMood('happy')" class="mood-btn"
+                        style="border: none; background: #fff3cd; font-size: 2.5rem; padding: 1rem; border-radius: 50%; cursor: pointer; transition: transform 0.2s;"
+                        title="Керемет">😄</button>
+                    <button onclick="setMood('neutral')" class="mood-btn"
+                        style="border: none; background: #e2e8f0; font-size: 2.5rem; padding: 1rem; border-radius: 50%; cursor: pointer; transition: transform 0.2s;"
+                        title="Жақсы">🙂</button>
+                    <button onclick="setMood('sad')" class="mood-btn"
+                        style="border: none; background: #d1ecf1; font-size: 2.5rem; padding: 1rem; border-radius: 50%; cursor: pointer; transition: transform 0.2s;"
+                        title="Көңілсіз">😢</button>
+                    <button onclick="setMood('thinking')" class="mood-btn"
+                        style="border: none; background: #e8daef; font-size: 2.5rem; padding: 1rem; border-radius: 50%; cursor: pointer; transition: transform 0.2s;"
+                        title="Ойлы">🤔</button>
+                </div>
+                <p id="mood-feedback"
+                    style="margin-top: 1rem; font-weight: bold; color: var(--primary-color); min-height: 1.5rem;"></p>
+            </div>
+        </section>
+
+        <!-- NEW: Daily Challenge Widget -->
+        <section class="container" style="margin-bottom: 3rem;">
+            <div class="dashboard-card orange"
+                style="background: linear-gradient(135deg, #FF9FF3 0%, #FECA57 100%); color: white; border: none; position: relative; overflow: hidden;">
+                <div
+                    style="position: relative; z-index: 2; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem;">
+                    <div>
+                        <h3 style="font-size: 1.8rem; margin-bottom: 0.5rem;"><i class="fas fa-fire"></i> Бүгінгі
+                            челлендж</h3>
+                        <p id="daily-challenge-text" style="font-size: 1.2rem; opacity: 0.9;">Жүктелуде...</p>
+                    </div>
+                    <button onclick="completeChallenge()" id="btn-challenge"
+                        style="background: white; color: #ff9f43; border: none; padding: 0.8rem 2rem; border-radius: 2rem; font-weight: bold; cursor: pointer; box-shadow: 0 4px 10px rgba(0,0,0,0.2); transition: transform 0.2s;">
+                        Орындадым!
+                    </button>
+                </div>
+                <!-- Decor -->
+                <i class="fas fa-trophy"
+                    style="position: absolute; right: -20px; bottom: -20px; font-size: 8rem; opacity: 0.2; transform: rotate(-15deg);"></i>
+            </div>
+        </section>
+
+        <section class="container">
+            <!-- Useful Function 2: Quote of the Day -->
+            <div class="dashboard-card purple"
+                style="margin-bottom: 3rem; text-align: center; background: linear-gradient(to right, #fff, #f8f9fa);">
+                <span class="task-badge"
+                    style="background: #e0ceff; color: #6c5ce7; padding: 0.5rem 1rem; border-radius: 2rem; font-weight: bold; font-size: 0.9rem; display: inline-block; margin-bottom: 1rem;">
+                    <i class="fas fa-lightbulb"></i> Күннің даналығы
+                </span>
+                <blockquote id="daily-quote"
+                    style="font-size: 1.5rem; font-style: italic; color: #333; margin-bottom: 1rem;">
+                    "Оқу инемен құдық қазғандай."
+                </blockquote>
+                <p id="quote-author" style="color: #666; font-weight: bold;">— Халық мақалы</p>
+            </div>
+
+            <!-- Dashboard/Features Grid -->
+            <div class="dashboard-grid">
+
+                <!-- Lesson Quick Access -->
+                <a href="lessons.html" style="text-decoration: none; color: inherit;">
+                    <div class="dashboard-card green">
+                        <div style="font-size: 3rem; color: #00b894; margin-bottom: 1rem;">
+                            <i class="fas fa-play-circle"></i>
+                        </div>
+                        <h3>Сабақтар</h3>
+                        <p style="color: #666;">Интерактивті видео сабақтарды қарау.</p>
+                        <div style="margin-top: 1.5rem; font-size: 0.9rem; color: #00b894; font-weight: bold;">
+                            Көру <i class="fas fa-arrow-right"></i>
+                        </div>
+                    </div>
+                </a>
+
+                <!-- Games Progress -->
+                <a href="tasks.html" style="text-decoration: none; color: inherit;">
+                    <div class="dashboard-card orange">
+                        <div style="font-size: 3rem; color: #e17055; margin-bottom: 1rem;">
+                            <i class="fas fa-gamepad"></i>
+                        </div>
+                        <h3>Ойындар</h3>
+                        <p style="color: #666;">Біліміңді ойын арқылы шыңда.</p>
+
+                        <!-- Mini Progress Bar -->
+                        <div
+                            style="margin-top: 1rem; background: #eee; height: 8px; border-radius: 4px; overflow: hidden;">
+                            <div id="home-progress-bar" style="width: 0%; height: 100%; background: #e17055;"></div>
+                        </div>
+                        <p id="home-progress-text" style="font-size: 0.8rem; margin-top: 0.5rem; color: #888;">Прогресс:
+                            жүктелуде...</p>
+                    </div>
+                </a>
+
+                <!-- Library -->
+                <a href="works.html" style="text-decoration: none; color: inherit;">
+                    <div class="dashboard-card purple">
+                        <div style="font-size: 3rem; color: #6c5ce7; margin-bottom: 1rem;">
+                            <i class="fas fa-book-reader"></i>
+                        </div>
+                        <h3>Кітапхана</h3>
+                        <p style="color: #666;">Қазақ әдебиетінің жауһарлары.</p>
+                        <div style="margin-top: 1.5rem; font-size: 0.9rem; color: #6c5ce7; font-weight: bold;">
+                            Оқу <i class="fas fa-arrow-right"></i>
+                        </div>
+                    </div>
+                </a>
+
+            </div>
+        </section>
+
+    </main>
+
+    <footer style="background: #2d3436; color: white; padding: 4rem 0; margin-top: 4rem;">
+        <div class="container" style="text-align: center;">
+            <div style="font-size: 2rem; margin-bottom: 1rem;">
+                <i class="fas fa-book-open"></i> QAMQOR AI
+            </div>
+            <p style="opacity: 0.7; margin-bottom: 2rem;">Барлық балаларға сапалы білім беру.</p>
+
+            <div class="social-links" style="display: flex; justify-content: center; gap: 1.5rem; font-size: 1.5rem;">
+                <a href="#" style="color: white; opacity: 0.8; transition: 0.3s;"><i class="fab fa-instagram"></i></a>
+                <a href="#" style="color: white; opacity: 0.8; transition: 0.3s;"><i class="fab fa-youtube"></i></a>
+                <a href="#" style="color: white; opacity: 0.8; transition: 0.3s;"><i class="fab fa-telegram"></i></a>
+            </div>
+
+            <div style="margin-top: 3rem; opacity: 0.5; font-size: 0.9rem;">
+                &copy; 2024 QAMQOR AI. Барлық құқықтар қорғалған.
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="script.js"></script>
+    <script src="achievements.js"></script>
+    <script src="theme.js"></script>
+    <script src="tutor.js"></script>
+    <script>
+        // Inline script for new homepage features
+
+        // 1. Dynamic Greeting & Progress
+        document.addEventListener('DOMContentLoaded', () => {
+            // Check storage
+            const name = localStorage.getItem('username') || "Дос";
+            const greeting = document.getElementById('user-greeting');
+
+            const hour = new Date().getHours();
+            let timeMsg = "Сәлем";
+            if (hour >= 5 && hour < 12) timeMsg = "Қайырлы таң";
+            else if (hour >= 12 && hour < 18) timeMsg = "Қайырлы күн";
+            else timeMsg = "Қеш жарық";
+
+            if (greeting) greeting.innerText = `${timeMsg}, ${name}! 👋`;
+
+            // Update Progress
+            const savedGame = localStorage.getItem('bilimAlemiGameState');
+            if (savedGame) {
+                try {
+                    const state = JSON.parse(savedGame);
+                    const completed = state.completedLevels ? state.completedLevels.length : 0;
+                    const total = state.totalLevels || 6;
+                    const percent = (completed / total) * 100;
+
+                    document.getElementById('home-progress-bar').style.width = `${percent}%`;
+                    document.getElementById('home-progress-text').innerText = `Прогресс: ${completed} / ${total} деңгей`;
+                } catch (e) { }
+            } else {
+                document.getElementById('home-progress-text').innerText = "Әлі ойнамадыңыз";
+            }
+        });
+
+        // 2. Quote Generator
+        const quotes = [
+            { text: "Оқу инемен құдық қазғандай.", author: "Халық мақалы" },
+            { text: "Ғылым таппай мақтанба.", author: "Абай Құнанбайұлы" },
+            { text: "Надан жұртта күн жоқ.", author: "Міржақып Дулатұлы" },
+            { text: "Жастарға оқудан басқа, білімнен басқа ешнәрсе керек емес.", author: "Жүсіпбек Аймауытов" },
+            { text: "Талаптыға нұр жауар.", author: "Халық мақалы" }
+        ];
+
+        const randomQuote = quotes[Math.floor(Math.random() * quotes.length)];
+        document.getElementById('daily-quote').innerText = `"${randomQuote.text}"`;
+        document.getElementById('quote-author').innerText = `— ${randomQuote.author}`;
+
+        // 4. Mood Tracker
+        function setMood(mood) {
+            const feedback = document.getElementById('mood-feedback');
+            const messages = {
+                'happy': "Тамаша! Көңіл-күйіңіз күндей жарқырасын! ☀️",
+                'neutral': "Жақсы! Бүгінгі күн сәтті өтсін! 👍",
+                'sad': "Мұңаймаңыз! Бір қызықты ойын ойнап көріңіз! 🎮",
+                'thinking': "Ойлану - пайдалы! Жаңа білім іздеңіз! 📚"
+            };
+
+            feedback.textContent = messages[mood];
+            feedback.style.opacity = 0;
+            setTimeout(() => {
+                feedback.style.transition = "opacity 0.5s";
+                feedback.style.opacity = 1;
+            }, 100);
+
+            // Animate buttons
+            document.querySelectorAll('.mood-btn').forEach(btn => btn.style.transform = "scale(1)");
+            event.target.style.transform = "scale(1.2)";
+        }
+
+        // 5. Daily Challenge
+        const challenges = [
+            "Абайдың 1 өлеңін оқы",
+            "Қожа туралы ойынды ойна",
+            "Мұғалімдер туралы ақпарат оқы",
+            "Бүгін сабаққа қатыс",
+            "Досыңа жақсы сөз айт"
+        ];
+
+        // Simple daily hash or random
+        const todayIndex = new Date().getDate() % challenges.length;
+        document.getElementById('daily-challenge-text').textContent = challenges[todayIndex];
+
+        function completeChallenge() {
+            const btn = document.getElementById('btn-challenge');
+            btn.innerHTML = '<i class="fas fa-check"></i> Жарайсың!';
+            btn.style.background = "#2ecc71";
+            btn.style.color = "white";
+            btn.disabled = true;
+
+            // Celebration
+            if (window.confetti) window.confetti(); // If confetti lib exists, else simple alert
+            // Simple visual effect
+            btn.parentElement.parentElement.style.background = "linear-gradient(135deg, #55efc4 0%, #81ecec 100%)";
+        }
+
+        // 6. Improved Search
+        function handleSearch(val) {
+            const resultsDiv = document.getElementById('search-results');
+            if (!val) {
+                resultsDiv.style.display = 'none';
+                return;
+            }
+
+            val = val.toLowerCase();
+            const data = [
+                { title: "Менің атым Қожа (Ойын)", link: "tasks.html", icon: "fa-gamepad" },
+                { title: "Абай Құнанбайұлы (Шығарма)", link: "abai-detail.html", icon: "fa-book" },
+                { title: "Сабақтар", link: "lessons.html", icon: "fa-video" },
+                { title: "Мұғалімдер", link: "teachers.html", icon: "fa-chalkboard-teacher" }
+            ];
+
+            const filtered = data.filter(item => item.title.toLowerCase().includes(val));
+
+            if (filtered.length > 0) {
+                let html = '<ul style="list-style: none; padding: 0; margin: 0;">';
+                filtered.forEach(item => {
+                    html += `
+                        <li style="border-bottom: 1px solid #eee;">
+                            <a href="${item.link}" style="display: block; padding: 1rem; text-decoration: none; color: #333; transition: background 0.2s;">
+                                <i class="fas ${item.icon}" style="color: var(--primary-color); margin-right: 0.5rem;"></i> ${item.title}
+                            </a>
+                        </li>
+                    `;
+                });
+                html += '</ul>';
+                resultsDiv.innerHTML = html;
+                resultsDiv.style.display = 'block';
+
+                // Add hover effect via JS since inline style is tricky for hover
+                resultsDiv.querySelectorAll('a').forEach(a => {
+                    a.onmouseover = () => a.style.background = "#f8f9fa";
+                    a.onmouseout = () => a.style.background = "white";
+                });
+
+            } else {
+                resultsDiv.innerHTML = '<div style="padding: 1rem; color: #666;">Нәтиже табылмады</div>';
+                resultsDiv.style.display = 'block';
+            }
+        }
+    </script>
+</body>
+
+</html>

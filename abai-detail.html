@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="kk">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Абай Құнанбайұлы - QAMQOR AI</title>
+    <link href="style.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=Open+Sans:wght@400;600&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+    <header>
+        <div class="nav-content">
+            <a href="index.html" class="logo">
+                <i class="fas fa-book-open"></i>
+                <span>QAMQOR AI</span>
+            </a>
+
+            <nav>
+                <ul class="nav-links">
+                    <li><a href="index.html" class="nav-link"><i class="fas fa-home"></i> Басты бет</a></li>
+                    <li><a href="lessons.html" class="nav-link"><i class="fas fa-video"></i> Сабақтар</a></li>
+                    <li><a href="works.html" class="nav-link active"><i class="fas fa-book-reader"></i> Шығармалар</a>
+                    </li>
+                    <li><a href="tasks.html" class="nav-link"><i class="fas fa-gamepad"></i> Ойындар</a></li>
+                    <li><a href="teachers.html" class="nav-link"><i class="fas fa-chalkboard-teacher"></i> Мұғалім</a>
+                    </li>
+                </ul>
+            </nav>
+
+            <div class="a11y-controls">
+                <button class="a11y-btn" id="decrease-font" aria-label="Қаріпті кішірейту"><i
+                        class="fas fa-minus"></i></button>
+                <button class="a11y-btn" id="increase-font" aria-label="Қаріпті үлкейту"><i
+                        class="fas fa-plus"></i></button>
+                <button class="a11y-btn" id="toggle-contrast" aria-label="Жоғары контраст режимі"><i
+                        class="fas fa-adjust"></i></button>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero" style="background: var(--card-bg); text-align: left; padding-bottom: 2rem;">
+            <div class="container" style="display: flex; gap: 2rem; align-items: center; flex-wrap: wrap;">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/e5/Abay_Kunanbayuli.jpg/220px-Abay_Kunanbayuli.jpg"
+                    alt="Абай Құнанбайұлы"
+                    style="border-radius: var(--radius-xl); box-shadow: var(--shadow-hover); max-width: 300px;">
+                <div>
+                    <h1 style="color: var(--primary-color);">Абай Құнанбайұлы</h1>
+                    <p style="font-size: 1.2rem; opacity: 0.8; margin-top: 1rem;">(1845–1904)</p>
+                    <p style="margin-top: 1rem; max-width: 600px;">Ұлы ақын, ағартушы, жазба қазақ әдебиетінің, қазақ
+                        әдеби тілінің негізін қалаушы.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="container" style="margin-bottom: 4rem;">
+            <h2 class="section-title">Шығармалары</h2>
+
+            <div
+                style="background: white; padding: 2rem; border-radius: var(--radius-xl); box-shadow: var(--shadow-soft); margin-bottom: 2rem;">
+                <h3 style="margin-bottom: 1rem; color: var(--secondary-color);">Қара сөздер</h3>
+                <p style="margin-bottom: 1rem;">Абайдың қара сөздері – көркемдік, әлеуметтік гуманистік және дінге
+                    көзқарастары терең білінген еңбегі.</p>
+                <button class="cta-btn" onclick="alert('Мәтінді оқу модулі ашылады...')" style="font-size: 1rem;">Оқу
+                    (1-45 сөздер)</button>
+            </div>
+
+            <div
+                style="background: white; padding: 2rem; border-radius: var(--radius-xl); box-shadow: var(--shadow-soft); margin-bottom: 2rem;">
+                <h3 style="margin-bottom: 1rem; color: var(--secondary-color);">Өлеңдері</h3>
+                <ul style="list-style: none; padding: 0;">
+                    <li
+                        style="padding: 1rem; border-bottom: 1px solid #eee; display: flex; justify-content: space-between; align-items: center;">
+                        <span>Көзімнің қарасы</span>
+                        <button class="a11y-btn" aria-label="Тыңдау"><i class="fas fa-volume-up"></i></button>
+                    </li>
+                    <li
+                        style="padding: 1rem; border-bottom: 1px solid #eee; display: flex; justify-content: space-between; align-items: center;">
+                        <span>Желсіз түнде жарық ай</span>
+                        <button class="a11y-btn" aria-label="Тыңдау"><i class="fas fa-volume-up"></i></button>
+                    </li>
+                    <li style="padding: 1rem; display: flex; justify-content: space-between; align-items: center;">
+                        <span>Ғылым таппай мақтанба</span>
+                        <button class="a11y-btn" aria-label="Тыңдау"><i class="fas fa-volume-up"></i></button>
+                    </li>
+                </ul>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container copyright">
+            &copy; 2024 QAMQOR AI.
+        </div>
+    </footer>
+    <script src="script.js"></script>
+</body>
+
+</html>
+<script src="tutor.js"></script>
+<link href="tutor.css" rel="stylesheet">

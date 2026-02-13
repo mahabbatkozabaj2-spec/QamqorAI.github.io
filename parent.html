@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="kk">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ата-ана Панелі - QAMQOR AI</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="style.css" rel="stylesheet">
+    <!-- Styles moved to style.css -->
+</head>
+
+<body>
+
+    <button class="mobile-menu-btn" onclick="toggleMenu()" title="Меню"><i class="fas fa-bars"></i></button>
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <div class="sidebar-logo">
+            <i class="fas fa-home"></i>
+            Ата-ана
+        </div>
+
+        <nav>
+            <div class="nav-item active" data-target="dashboard">
+                <i class="fas fa-child"></i> Бала профилі
+            </div>
+            <div class="nav-item" data-target="monitoring">
+                <i class="fas fa-clipboard-list"></i> Белсенділік
+            </div>
+            <div class="nav-item" data-target="assignments">
+                <i class="fas fa-tasks"></i> Тапсырмалар
+            </div>
+            <div class="nav-item" data-target="achievements">
+                <i class="fas fa-trophy"></i> Жетістіктер
+            </div>
+        </nav>
+
+        <div class="sidebar-footer">
+            <div class="nav-item" id="logout-btn">
+                <i class="fas fa-sign-out-alt"></i> Шығу
+            </div>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+        <!-- Dashboard View (Child Info) -->
+        <section id="dashboard" class="view-section active">
+            <div class="header">
+                <h1 class="section-title">Балаңыз туралы ақпарат</h1>
+                <div id="parent-greeting" style="color: #666;">Қош келдіңіз!</div>
+            </div>
+
+            <div class="form-grid">
+                <!-- Info Card -->
+                <div class="card">
+                    <h3>👤 Жеке деректер</h3>
+                    <div id="child-info-container">
+                        <p>Жүктелуде...</p>
+                    </div>
+                </div>
+
+                <!-- Quick Stats -->
+                <div class="card">
+                    <h3>📊 Қысқаша статистика</h3>
+                    <div class="stats-grid" style="grid-template-columns: 1fr 1fr;">
+                        <div class="stat-card" style="border-color: #00b894;">
+                            <h3 id="stat-level">-</h3>
+                            <p>Деңгейі</p>
+                        </div>
+                        <div class="stat-card" style="border-color: #fdcb6e;">
+                            <h3 id="stat-xp">-</h3>
+                            <p>Ұпай (XP)</p>
+                        </div>
+                        <div class="stat-card" style="border-color: #0984e3;">
+                            <h3 id="stat-games">-</h3>
+                            <p>Ойын саны</p>
+                        </div>
+                        <div class="stat-card" style="border-color: #e17055;">
+                            <h3 id="stat-streak">-</h3>
+                            <p>Күн қатарынан</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Monitoring View -->
+        <section id="monitoring" class="view-section">
+            <div class="header">
+                <h1 class="section-title">Әрекеттер тарихы</h1>
+            </div>
+
+            <div class="card">
+                <p style="margin-bottom: 1rem; color: #666;">Балаңыздың платформадағы соңғы әрекеттері.</p>
+                <div class="table-container">
+                    <table class="users-table">
+                        <thead>
+                            <tr>
+                                <th>Уақыты</th>
+                                <th>Әрекет</th>
+                                <th>Сипаттама</th>
+                            </tr>
+                        </thead>
+                        <tbody id="activity-log-body">
+                            <!-- Logs here -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- Achievements View (Read Only) -->
+        <section id="achievements" class="view-section">
+            <div class="header">
+                <h1 class="section-title">Жетістіктер</h1>
+            </div>
+            <div class="card">
+                <div id="achievements-list" style="display: flex; flex-wrap: wrap; gap: 1rem;">
+                    <!-- Populated via JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Assignments View -->
+        <section id="assignments" class="view-section">
+            <div class="header">
+                <h1 class="section-title">Мұғалім тапсырмалары</h1>
+            </div>
+            <div class="card">
+                <p style="margin-bottom: 1rem; color: #666;">Мұғалімнің берген тапсырмалары мен олардың орындалу барысы.
+                </p>
+                <div id="parent-tasks-list">
+                    <!-- Populated by JS -->
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <script src="auth.js"></script>
+    <script src="achievements.js"></script>
+    <script src="parent.js"></script>
+</body>
+
+</html>

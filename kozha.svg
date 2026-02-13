@@ -1,0 +1,24 @@
+<svg width="200" height="200" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- Skin -->
+  <circle cx="100" cy="100" r="90" fill="#FFEAA7" stroke="#2D3436" stroke-width="4"/>
+  
+  <!-- Hair: Short black hair -->
+  <path d="M40 80 C40 30 160 30 160 80 C160 50 130 20 100 20 C70 20 40 50 40 80 Z" fill="#2D3436"/>
+  <path d="M30 90 Q30 60 50 60 L60 100 Z" fill="#2D3436" />
+  
+  <!-- Eyes -->
+  <circle cx="70" cy="100" r="10" fill="#2D3436"/>
+  <circle cx="130" cy="100" r="10" fill="#2D3436"/>
+  
+  <!-- Glasses (Smart look) -->
+  <circle cx="70" cy="100" r="25" stroke="#2D3436" stroke-width="3" fill="none"/>
+  <circle cx="130" cy="100" r="25" stroke="#2D3436" stroke-width="3" fill="none"/>
+  <line x1="95" y1="100" x2="105" y2="100" stroke="#2D3436" stroke-width="3"/>
+  
+  <!-- Smile -->
+  <path d="M70 140 Q100 160 130 140" stroke="#EB4D4B" stroke-width="4" stroke-linecap="round" fill="none"/>
+  
+  <!-- Cheeks -->
+  <circle cx="50" cy="130" r="10" fill="#FF7675" opacity="0.4"/>
+  <circle cx="150" cy="130" r="10" fill="#FF7675" opacity="0.4"/>
+</svg>

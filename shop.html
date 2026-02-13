@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="kk">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Дүкен - QAMQOR AI</title>
+    <!-- Fonts -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800;900&family=Open+Sans:wght@400;600&display=swap"
+        rel="stylesheet">
+    <link href="style.css" rel="stylesheet">
+    <link href="assistant.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .shop-header {
+            text-align: center;
+            padding: 3rem 0;
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--primary-dark) 100%);
+            color: white;
+            border-radius: 0 0 50px 50px;
+            margin-bottom: 3rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .shop-header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(circle at 20% 50%, rgba(255, 255, 255, 0.1) 0%, transparent 50%);
+            z-index: 1;
+        }
+
+        .balance-card {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(10px);
+            display: inline-flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            margin-top: 1.5rem;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+        }
+
+        .coin-icon {
+            font-size: 2rem;
+            color: #ffd700;
+            filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.2));
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-5px);
+            }
+        }
+
+        .shop-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 2rem;
+            padding: 1rem;
+        }
+
+        .shop-item {
+            background: white;
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            box-shadow: var(--shadow-sm);
+            transition: var(--transition);
+            border: 1px solid rgba(0, 0, 0, 0.05);
+            display: flex;
+            flex-direction: column;
+            position: relative;
+        }
+
+        .shop-item:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-lg);
+            border-color: var(--primary-light);
+        }
+
+        .item-preview {
+            height: 180px;
+            background: #f8f9fa;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .item-preview img {
+            width: 100px;
+            height: 100px;
+            object-fit: contain;
+            transition: transform 0.3s ease;
+        }
+
+        .shop-item:hover .item-preview img {
+            transform: scale(1.1) rotate(5deg);
+        }
+
+        .item-content {
+            padding: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+        }
+
+        .item-tags {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            display: flex;
+            gap: 5px;
+        }
+
+        .tag {
+            padding: 4px 8px;
+            border-radius: 12px;
+            font-size: 0.7rem;
+            font-weight: bold;
+            text-transform: uppercase;
+            color: white;
+        }
+
+        .tag.new {
+            background: #00b894;
+        }
+
+        .tag.hot {
+            background: #ff7675;
+        }
+
+        .price-tag {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            font-weight: 800;
+            color: var(--primary-color);
+            font-size: 1.2rem;
+            margin-top: auto;
+        }
+
+        .buy-btn {
+            width: 100%;
+            margin-top: 1rem;
+            padding: 0.8rem;
+            border-radius: var(--radius-md);
+            border: none;
+            background: var(--text-main);
+            color: white;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .buy-btn:hover {
+            background: var(--primary-color);
+            transform: scale(1.02);
+        }
+
+        .buy-btn:disabled {
+            background: #dfe6e9;
+            color: #b2bec3;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .buy-btn.owned {
+            background: #55efc4;
+            color: #00b894;
+            cursor: default;
+        }
+
+        /* Filter Tabs */
+        .shop-tabs {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .tab-btn {
+            padding: 0.8rem 1.5rem;
+            border-radius: 30px;
+            border: none;
+            background: white;
+            color: var(--text-muted);
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .tab-btn.active,
+        .tab-btn:hover {
+            background: var(--primary-color);
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+        }
+
+        /* Modal for Success */
+        .purchase-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 2000;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s;
+        }
+
+        .purchase-modal.active {
+            opacity: 1;
+            pointer-events: all;
+        }
+
+        .purchase-content {
+            background: white;
+            padding: 2rem;
+            border-radius: var(--radius-lg);
+            text-align: center;
+            max-width: 400px;
+            transform: scale(0.8);
+            transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .purchase-modal.active .purchase-content {
+            transform: scale(1);
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <div class="nav-content">
+            <a href="index.html" class="logo">
+                <i class="fas fa-book-open"></i>
+                <span>QAMQOR AI</span>
+            </a>
+
+            <button class="mobile-menu-btn" onclick="toggleMenu()" title="Меню"><i class="fas fa-bars"></i></button>
+            <nav>
+                <ul class="nav-links">
+                    <li><a href="index.html" class="nav-link"><i class="fas fa-home"></i> Басты бет</a></li>
+                    <li><a href="lessons.html" class="nav-link"><i class="fas fa-video"></i> Сабақтар</a></li>
+                    <li><a href="works.html" class="nav-link"><i class="fas fa-book-reader"></i> Шығармалар</a></li>
+                    <li><a href="tasks.html" class="nav-link"><i class="fas fa-gamepad"></i> Ойындар</a></li>
+                    <li><a href="shop.html" class="nav-link active"><i class="fas fa-store"></i> Дүкен</a></li>
+                    <li id="auth-nav-item"><a href="login.html" class="nav-link"><i class="fas fa-sign-in-alt"></i>
+                            Кіру</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <div class="shop-header">
+            <div class="container" style="position: relative; z-index: 2;">
+                <h1>XP Дүкені</h1>
+                <p>Жинаған ұпайларыңды қызықты заттарға айырбаста!</p>
+
+                <div class="balance-card">
+                    <i class="fas fa-coins coin-icon"></i>
+                    <div style="text-align: left;">
+                        <span style="display: block; font-size: 0.8rem; opacity: 0.8;">Сіздің балансыңыз</span>
+                        <span style="font-size: 1.5rem; font-weight: 800;" id="user-xp-display">0 XP</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <section class="container">
+            <!-- Filter Tabs -->
+            <div class="shop-tabs">
+                <button class="tab-btn active" data-filter="all">Барлығы</button>
+                <button class="tab-btn" data-filter="avatar">Аватарлар</button>
+                <button class="tab-btn" data-filter="theme">Тақырыптар</button>
+                <button class="tab-btn" data-filter="badge">Арнайы</button>
+            </div>
+
+            <!-- Shop Grid -->
+            <div class="shop-grid" id="shop-grid">
+                <!-- Items injected by JS -->
+                <div style="grid-column: 1/-1; text-align: center; padding: 3rem;">
+                    <i class="fas fa-spinner fa-spin fa-2x"></i>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Purchase Success Modal -->
+    <div class="purchase-modal" id="purchase-modal">
+        <div class="purchase-content">
+            <div style="font-size: 4rem; margin-bottom: 1rem;">🎉</div>
+            <h2 style="color: var(--primary-color);">Құтты болсын!</h2>
+            <p id="purchase-msg">Сіз жаңа зат сатып алдыңыз!</p>
+            <button class="cta-btn" onclick="closeModal()" style="margin-top: 1.5rem;">Рахмет!</button>
+        </div>
+    </div>
+
+    <footer>
+        <div class="container copyright">
+            &copy; 2024 QAMQOR AI. Барлық құқықтар қорғалған.
+        </div>
+    </footer>
+
+    <script src="auth.js"></script>
+    <script src="shop.js"></script>
+    <script>
+        // Simple Auth Check & Nav Update
+        document.addEventListener('DOMContentLoaded', () => {
+            const user = Auth.getCurrentUser();
+            const authItem = document.getElementById('auth-nav-item');
+            if (user) {
+                const label = user.role === 'admin' ? 'Админ' : user.name || 'Профиль';
+                const target = user.role === 'admin' ? 'admin.html' : 'profile.html';
+                authItem.innerHTML = `<a href="${target}" class="nav-link"><i class="fas fa-user-circle"></i> ${label}</a>`;
+            }
+        });
+
+        function closeModal() {
+            document.getElementById('purchase-modal').classList.remove('active');
+        }
+    </script>
+</body>
+
+</html>

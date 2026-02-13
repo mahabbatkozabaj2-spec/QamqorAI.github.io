@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="kk">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Менің профилім - QAMQOR AI</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800;900&family=Open+Sans:wght@400;600&display=swap"
+        rel="stylesheet">
+    <link href="style.css" rel="stylesheet">
+    <link href="profile.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+    <header>
+        <div class="nav-content">
+            <a href="index.html" class="logo">
+                <i class="fas fa-book-open"></i>
+                <span>QAMQOR AI</span>
+            </a>
+
+            <button class="mobile-menu-btn" onclick="toggleMenu()" title="Меню"><i class="fas fa-bars"></i></button>
+            <nav>
+                <ul class="nav-links">
+                    <li><a href="index.html" class="nav-link"><i class="fas fa-home"></i> Басты бет</a></li>
+                    <li><a href="lessons.html" class="nav-link"><i class="fas fa-video"></i> Сабақтар</a></li>
+                    <li><a href="works.html" class="nav-link"><i class="fas fa-book-reader"></i> Шығармалар</a></li>
+                    <li><a href="tasks.html" class="nav-link"><i class="fas fa-gamepad"></i> Ойындар</a></li>
+                    <li><a href="teachers.html" class="nav-link"><i class="fas fa-chalkboard-teacher"></i> Мұғалім</a>
+                    </li>
+                    <li><a href="profile.html" class="nav-link active"><i class="fas fa-user"></i> Профиль</a></li>
+                </ul>
+            </nav>
+
+            <div class="a11y-controls">
+                <button class="a11y-btn" id="theme-toggle" aria-label="Тақырыпты өзгерту" title="Түнгі/Күндізгі режим">
+                    <i class="fas fa-moon"></i>
+                </button>
+                <button class="a11y-btn" id="decrease-font" aria-label="Қаріпті кішірейту"><i
+                        class="fas fa-minus"></i></button>
+                <button class="a11y-btn" id="increase-font" aria-label="Қаріпті үлкейту"><i
+                        class="fas fa-plus"></i></button>
+                <button class="a11y-btn" id="toggle-contrast" aria-label="Жоғары контраст"><i
+                        class="fas fa-adjust"></i></button>
+            </div>
+        </div>
+    </header>
+
+    <main class="container" style="padding-top: 2rem; padding-bottom: 3rem;">
+        <!-- Profile Hero -->
+        <section class="profile-hero">
+            <div class="profile-header">
+                <div class="avatar-section">
+                    <div class="avatar-wrapper">
+                        <img id="user-avatar" src="https://api.dicebear.com/7.x/avataaars/svg?seed=Student"
+                            alt="Аватар">
+                        <button class="avatar-edit-btn" onclick="changeAvatar()">
+                            <i class="fas fa-camera"></i>
+                        </button>
+                    </div>
+                    <div class="level-badge">
+                        <i class="fas fa-star"></i>
+                        <span id="user-level">1</span>
+                    </div>
+                </div>
+
+                <div class="profile-info">
+                    <h1 id="user-name">Оқушы</h1>
+                    <p class="user-title" id="user-title">Жаңадан бастаған</p>
+                    <div class="user-stats-mini">
+                        <div class="stat-mini">
+                            <i class="fas fa-trophy"></i>
+                            <span id="total-badges">0</span> Бейдж
+                        </div>
+                        <div class="stat-mini">
+                            <i class="fas fa-fire"></i>
+                            <span id="streak-days">0</span> Күн қатарынан
+                        </div>
+                        <div class="stat-mini">
+                            <i class="fas fa-gamepad"></i>
+                            <span id="games-completed">0</span> Ойын
+                        </div>
+                    </div>
+                </div>
+
+                <div class="header-actions">
+                    <button class="edit-profile-btn" onclick="editProfile()">
+                        <i class="fas fa-edit"></i> Өңдеу
+                    </button>
+                    <button class="logout-btn" onclick="Auth.logout()">
+                        <i class="fas fa-sign-out-alt"></i> Шығу
+                    </button>
+                </div>
+            </div>
+
+            <!-- XP Progress Bar -->
+            <div class="xp-container">
+                <div class="xp-info">
+                    <span>Деңгей <strong id="current-level">1</strong></span>
+                    <span><strong id="current-xp">0</strong> / <strong id="next-level-xp">100</strong> XP</span>
+                </div>
+                <div class="xp-bar">
+                    <div class="xp-fill" id="xp-fill" style="width: 0%"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Tabs Navigation -->
+        <nav class="profile-tabs">
+            <button class="tab-btn active" data-tab="achievements">
+                <i class="fas fa-trophy"></i> Жетістіктер
+            </button>
+            <button class="tab-btn" data-tab="stats">
+                <i class="fas fa-chart-line"></i> Статистика
+            </button>
+            <button class="tab-btn" data-tab="activity">
+                <i class="fas fa-clock"></i> Белсенділік
+            </button>
+            <button class="tab-btn" data-tab="settings">
+                <i class="fas fa-cog"></i> Баптаулар
+            </button>
+        </nav>
+
+        <!-- Tab Contents -->
+        <div class="tab-content active" id="achievements-tab">
+            <!-- Achievements Section -->
+            <section class="achievements-section">
+                <h2><i class="fas fa-award"></i> Менің жетістіктерім</h2>
+
+                <div class="achievement-filter">
+                    <button class="filter-btn active" data-filter="all">Барлығы</button>
+                    <button class="filter-btn" data-filter="unlocked">Ашылған</button>
+                    <button class="filter-btn" data-filter="locked">Құлыпталған</button>
+                </div>
+
+                <div class="badges-grid" id="badges-container">
+                    <!-- Badges will be injected here by JS -->
+                </div>
+            </section>
+        </div>
+
+        <div class="tab-content" id="stats-tab">
+            <!-- Statistics Section -->
+            <section class="stats-section">
+                <h2><i class="fas fa-chart-bar"></i> Статистика</h2>
+
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <i class="fas fa-calendar-check"></i>
+                        <h3 id="total-days">0</h3>
+                        <p>Оқу күндері</p>
+                    </div>
+
+                    <div class="stat-card">
+                        <i class="fas fa-trophy"></i>
+                        <h3 id="total-achievements">0</h3>
+                        <p>Жетістіктер</p>
+                    </div>
+
+                    <div class="stat-card">
+                        <i class="fas fa-gamepad"></i>
+                        <h3 id="total-games">0</h3>
+                        <p>Ойын өткендер</p>
+                    </div>
+
+                    <div class="stat-card">
+                        <i class="fas fa-book"></i>
+                        <h3 id="total-lessons">0</h3>
+                        <p>Сабақтар</p>
+                    </div>
+                </div>
+
+                <!-- Progress Chart -->
+                <div class="chart-container">
+                    <h3>Апталық прогресс</h3>
+                    <canvas id="weekly-chart"></canvas>
+                </div>
+
+                <!-- Subject Progress -->
+                <div class="subject-progress">
+                    <h3>Тақырыптар бойынша прогресс</h3>
+                    <div class="progress-item">
+                        <div class="progress-header">
+                            <span>Қожа хикаясы</span>
+                            <span class="progress-percent">75%</span>
+                        </div>
+                        <div class="progress-bar-wrapper">
+                            <div class="progress-bar-fill" style="width: 75%; background: #6c5ce7;"></div>
+                        </div>
+                    </div>
+
+                    <div class="progress-item">
+                        <div class="progress-header">
+                            <span>Абай шығармалары</span>
+                            <span class="progress-percent">40%</span>
+                        </div>
+                        <div class="progress-bar-wrapper">
+                            <div class="progress-bar-fill" style="width: 40%; background: #00b894;"></div>
+                        </div>
+                    </div>
+
+                    <div class="progress-item">
+                        <div class="progress-header">
+                            <span>Қазақ әдебиеті</span>
+                            <span class="progress-percent">60%</span>
+                        </div>
+                        <div class="progress-bar-wrapper">
+                            <div class="progress-bar-fill" style="width: 60%; background: #fdcb6e;"></div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <div class="tab-content" id="activity-tab">
+            <!-- Activity Feed -->
+            <section class="activity-section">
+                <h2><i class="fas fa-history"></i> Соңғы белсенділік</h2>
+
+                <div class="activity-feed" id="activity-feed">
+                    <!-- Activity items will be injected here -->
+                    <div class="activity-item">
+                        <div class="activity-icon">
+                            <i class="fas fa-trophy"></i>
+                        </div>
+                        <div class="activity-content">
+                            <p><strong>Жаңа бейдж алдыңыз!</strong></p>
+                            <p class="activity-desc">"Бірінші қадам" бейджі ашылды</p>
+                            <span class="activity-time">Бүгін, 14:30</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <div class="tab-content" id="settings-tab">
+            <!-- Settings Section -->
+            <section class="settings-section">
+                <h2><i class="fas fa-cog"></i> Баптаулар</h2>
+
+                <div class="settings-group">
+                    <h3>Жеке ақпарат</h3>
+                    <div class="setting-item">
+                        <label for="setting-name">Аты-жөні</label>
+                        <input type="text" id="setting-name" placeholder="Атыңызды енгізіңіз">
+                    </div>
+
+                    <div class="setting-item">
+                        <label for="setting-email">Email</label>
+                        <input type="email" id="setting-email" placeholder="email@example.com">
+                    </div>
+                </div>
+
+                <div class="settings-group">
+                    <h3>Хабарландырулар</h3>
+                    <div class="setting-item toggle-setting">
+                        <label>
+                            <input type="checkbox" id="notif-achievements" checked>
+                            <span>Жаңа жетістіктер туралы хабарлау</span>
+                        </label>
+                    </div>
+
+                    <div class="setting-item toggle-setting">
+                        <label>
+                            <input type="checkbox" id="notif-daily" checked>
+                            <span>Күнделікті тапсырмалар</span>
+                        </label>
+                    </div>
+
+                    <div class="setting-item toggle-setting">
+                        <label>
+                            <input type="checkbox" id="notif-streak">
+                            <span>Қатарлы күндер туралы еске салу</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="settings-group">
+                    <h3>Қолжетімділік</h3>
+                    <div class="setting-item">
+                        <label>Дыбыс эффектілері</label>
+                        <input type="range" id="volume-slider" min="0" max="100" value="70">
+                    </div>
+                </div>
+
+                <button class="save-settings-btn">
+                    <i class="fas fa-save"></i> Өзгерістерді сақтау
+                </button>
+            </section>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container copyright">
+            &copy; 2024 BilimAlemi. Барлық құқықтар қорғалған.
+        </div>
+    </footer>
+
+    <!-- Edit Profile Modal -->
+    <div id="edit-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeEditModal()">&times;</span>
+            <h2>Профильді өңдеу</h2>
+            <div class="modal-form">
+                <div class="form-group">
+                    <label>Аты-жөні</label>
+                    <input type="text" id="edit-name" placeholder="Атыңызды енгізіңіз">
+                </div>
+                <button class="cta-btn" onclick="saveProfile()">Сақтау</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="auth.js"></script>
+    <script src="script.js"></script>
+    <script src="achievements.js"></script>
+    <script src="profile.js"></script>
+    <script src="theme.js"></script>
+</body>
+
+</html>
